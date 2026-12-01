@@ -1,39 +1,44 @@
 # Wellpad by YMD
 
-Web app untuk merencanakan tapak **wellpad baru** dan **perluasan wellpad eksisting**, dari koordinat sumur, tipe sumur, dan rig yang dipakai.
+Web app untuk merencanakan tapak **wellpad baru** dan **perluasan wellpad eksisting** dari koordinat sumur, tipe sumur, dan rig yang dipakai. Satu proyek bisa berisi banyak wellpad.
 
 **Live:** https://malegiw.github.io/wellpad-by-ymd/
 
 ## Fitur
 
-- **Dua mode perhitungan**
+- **Proyek multi-wellpad**: tiap wellpad punya mode sendiri.
   - *Wellpad baru*: luas tapak dihitung dari area kerja rig semua sumur + clearance.
-  - *Perluasan eksisting*: input poligon tapak eksisting. Hasilnya luas eksisting, luas setelah perluasan, luas tambahan, dan poligon area perluasan.
+  - *Perluasan eksisting*: masukkan poligon tapak eksisting. Hasilnya luas eksisting, luas setelah perluasan, luas tambahan, dan poligon area perluasan.
+  - Ringkasan proyek menampilkan luas per wellpad dan totalnya.
+- **Impor KMZ/KML** (Google Earth): peran tiap folder bisa dipilih (surface, target/subsurface, sumur CTI eksisting, tapak eksisting, referensi, atau abaikan).
+  - Target dicocokkan ke surface lewat nama atau nomor akhir (`P05` ↔ `P_PUNC30_05`).
+  - Sumur dikelompokkan jadi wellpad berdasarkan jarak.
+  - Overlay rig bernama `W_<sumur>` dipakai untuk arah akses dan jenis rig.
+  - Poligon dan jalur pipa ditampilkan sebagai referensi.
+- **Impor Excel/CSV**: header dikenali otomatis (Name/Well, Easting/Northing, Sub Surface/Target, Type, Rig, Status, TVD, Zone, Existing Well). Sumur dikelompokkan per kolom *Existing Well* bila ada. Tabel juga bisa langsung ditempel dari Excel.
 - **Sistem koordinat**: WGS84 atau ID74, format UTM atau geografis, zona 46–54 N/S. Kalau sistem diganti, semua angka ikut dikonversi. Input DMS (`1°17'45"LU`) dan koma desimal juga terbaca.
-- **Sumur**: Producer / CTI, rig 550 HP / 750 HP / Workover, koordinat surface (wellhead) dan subsurface (target/BHL), TVD. Departure, azimuth, inklinasi rata-rata, dan cek spasi antar wellhead dihitung otomatis.
-- **Status sumur** (mode perluasan): *Baru*, *Eksisting* (tidak dihitung area rig), *Eksisting – kerja ulang* (dihitung).
-- **Parameter rig**: jarak wellhead ke tepi area kerja rig per sisi (depan/akses, belakang, awal baris, akhir baris), orientasi baris (otomatis atau manual), sisi akses, clearance keliling, tambahan perluasan per sisi.
+- **Sumur**: Producer / CTI, rig 550 HP / 750 HP / Workover, koordinat surface dan target, TVD. Departure, azimuth, inklinasi rata-rata, dan cek spasi antar wellhead dihitung otomatis.
+- **Area kerja rig**: jarak wellhead ke tepi area kerja (depan/akses, belakang, kiri, kanan) plus tambahan depan, diputar sesuai arah akses. Bentuk tapak bisa persegi atau gabungan area rig. Tersedia juga clearance keliling dan tambahan perluasan per sisi.
 - **Peta**: satelit (Esri) / OpenStreetMap / grid UTM, pilih titik langsung di peta, overlay gambar plot plan.
-- **Input cepat**: tempel titik sudut atau daftar sumur langsung dari Excel.
-- **Ekspor**: paket ZIP berisi KML (Google Earth), DXF (AutoCAD, koordinat UTM), CSV, dan file proyek `.json`. Tabel koordinat juga bisa disalin untuk ditempel di Excel.
+- **Ekspor**: paket ZIP berisi KML, DXF (AutoCAD, koordinat UTM), CSV, dan file proyek `.json`. Tabel koordinat juga bisa disalin untuk ditempel di Excel.
 - Urungkan (undo), simpan otomatis di browser, buka/simpan proyek.
+
+## Parameter rig
+
+| Rig | Depan | Belakang | Kiri | Kanan | Tambahan depan | Sumber |
+|---|---:|---:|---:|---:|---|---|
+| 550 HP | 40 | 35 | 41,5 | 29 | 5 m × 48 m dari kiri | Layout PDSI 550HP #52 |
+| 750 HP | 45 | 40 | 45 | 32 | – | angka contoh |
+| Workover | 20 | 15 | 12,5 | 12,5 | – | angka contoh |
+
+Jarak dibaca pada gambar layout dengan akses jalan di bawah. Lebar tambahan depan (48 m) diukur dari gambar, bukan dari label dimensi.
 
 ## Catatan teknis
 
 - Luas dihitung planimetris pada grid UTM, sama seperti di CAD.
 - Transformasi ID74 → WGS84 default: `towgs84 = -24, -15, 5` (EPSG:1248, akurasi ±25 m). Ganti di bagian *Parameter datum* bila proyek punya parameter resmi.
-- **Ukuran area kerja rig masih angka contoh.** Sesuaikan dengan layout standar kantor:
-
-  | Rig | Depan | Belakang | Awal | Akhir |
-  |---|---:|---:|---:|---:|
-  | 550 HP | 30 | 25 | 20 | 20 |
-  | 750 HP | 35 | 30 | 25 | 25 |
-  | Workover | 20 | 15 | 12,5 | 12,5 |
+- Data proyek tidak disimpan di repo ini. Data hanya tersimpan di browser pengguna dan di file `.json` yang diunduh.
 
 ## Teknologi
 
-Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1.
-
-## Menjalankan
-
-Buka `index.html` di browser, atau aktifkan GitHub Pages (Settings → Pages → *Deploy from a branch* → `main` / root).
+Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1, dan SheetJS 0.18.5 (dimuat saat impor Excel).

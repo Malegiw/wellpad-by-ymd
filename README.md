@@ -17,10 +17,14 @@ Web app untuk merencanakan tapak **wellpad baru** dan **perluasan wellpad eksist
   - Poligon dan jalur pipa ditampilkan sebagai referensi.
 - **Impor Excel/CSV**: header dikenali otomatis (Name/Well, Easting/Northing, Sub Surface/Target, Type, Rig, Status, TVD, Zone, Existing Well). Sumur dikelompokkan per kolom *Existing Well* bila ada. Tabel juga bisa langsung ditempel dari Excel.
 - **Sistem koordinat**: WGS84 atau ID74, format UTM atau geografis, zona 46–54 N/S. Kalau sistem diganti, semua angka ikut dikonversi. Input DMS (`1°17'45"LU`) dan koma desimal juga terbaca.
-- **Sumur**: Producer / CTI, rig 550 HP / 750 HP / Workover, koordinat surface dan target, TVD. Departure, azimuth, inklinasi rata-rata, dan cek spasi antar wellhead dihitung otomatis.
+- **Sumur**: Producer / CTI, rig 550 HP / 750 HP / Workover, status Baru / Eksisting / Kerja ulang, koordinat surface dan target, TVD. Departure, azimuth, dan inklinasi rata-rata dihitung otomatis.
+- **Aturan slot sumur** (default 8 × 8 m, dalam arah layout rig): slot sumur baru tidak boleh bertumpuk dengan sumur eksisting maupun sumur baru lain. Slot ditampilkan di peta dan diberi peringatan bila bertumpuk.
+- **MTO pekerjaan sipil tapak**: pembersihan lahan, kupasan humus, timbunan, perkerasan sirtu/laterit, geotekstil, saluran drainase keliling, cellar, dan angkur guy wire. Parameter bisa diubah; tebal lapisan masih angka contoh.
 - **Area kerja rig**: jarak wellhead ke tepi area kerja (depan/akses, belakang, kiri, kanan) plus tambahan depan, diputar sesuai arah akses. Bentuk tapak bisa persegi atau gabungan area rig. Tersedia juga clearance keliling dan tambahan perluasan per sisi.
 - **Peta**: satelit (Esri) / OpenStreetMap / grid UTM, pilih titik langsung di peta, overlay gambar plot plan.
-- **Ekspor**: paket ZIP berisi KML, DXF (AutoCAD, koordinat UTM), CSV, dan file proyek `.json`. Tabel koordinat juga bisa disalin untuk ditempel di Excel.
+- **Ekspor Excel (.xlsx) rapi**: sheet Ringkasan, MTO (dengan rumus yang mengacu ke sheet Parameter), Sumur, Koordinat, dan Parameter.
+- **Ekspor lain**: paket ZIP berisi Excel, KML, DXF (AutoCAD, koordinat UTM), CSV, dan file proyek `.json`.
+- Setiap bagian dan kartu sumur bisa dilipat.
 - Urungkan (undo), simpan otomatis di browser, buka/simpan proyek.
 
 ## Parameter rig
@@ -41,4 +45,4 @@ Jarak dibaca pada gambar layout dengan akses jalan di bawah. Lebar tambahan depa
 
 ## Teknologi
 
-Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1, dan SheetJS 0.18.5 (dimuat saat impor Excel).
+Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1, SheetJS 0.18.5 (impor Excel), dan ExcelJS 4.4.0 (ekspor Excel); dua pustaka terakhir dimuat saat dibutuhkan.

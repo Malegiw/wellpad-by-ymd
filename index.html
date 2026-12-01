@@ -750,8 +750,20 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
 .crow{margin-bottom:6px}.ci{font-size:14px;font-weight:600;color:var(--mute)}
 #wells{display:grid;gap:10px}
 .well{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px;background:var(--card)}
-.wh{display:grid;grid-template-columns:12px minmax(0,1fr) 128px 44px;gap:8px;align-items:center}
-.wdot{width:12px;height:12px;border-radius:50%}.wd-PROD{background:var(--prod)}.wd-CTI{background:var(--cti)}
+.wh{display:grid;grid-template-columns:40px minmax(0,1fr) 128px 44px;gap:8px;align-items:center}
+.wdot{width:12px;height:12px;border-radius:50%;flex:none}
+.wt{width:40px;height:44px;border:0;background:transparent;display:flex;align-items:center;justify-content:center;gap:4px;padding:0;color:var(--mute)}
+.wt svg{transition:transform .2s}.well.fold .wt svg{transform:rotate(-90deg)}
+.well.fold>:not(.wh):not(.wsum){display:none}.well.fold .wh{grid-template-columns:40px minmax(0,1fr)}.well.fold .wh select,.well.fold .wh .ib{display:none}.well:not(.fold) .wsum{display:none}
+.wsum{font-size:13px;color:var(--mute);padding:0 4px 2px 48px;line-height:1.4}.wsum .w{color:var(--warn);font-weight:600}
+.sh{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;width:100%;cursor:pointer;min-height:40px}
+.sh svg{margin-left:auto;flex:none;transition:transform .2s;color:var(--mute)}
+.sh:focus-visible{outline:2px solid var(--cobt);outline-offset:3px;border-radius:6px}
+.blk.fold .sh svg{transform:rotate(-90deg)}.blk.fold .sb{display:none}.blk.fold{padding-top:10px;padding-bottom:10px}.blk.fold h2{margin:0}
+.tabs .tgl{flex:none;margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:0 12px;min-height:38px;font-size:14px;font-weight:500;white-space:nowrap}
+.slotbox{display:flex;gap:6px;align-items:center}.slotbox span{color:var(--mute)}
+path.lf-slot{stroke:var(--mute);stroke-width:1;fill:none}path.lf-slot.bad{stroke:var(--acc);stroke-width:2.2}
+.mtob{font-size:14px;margin:0 0 8px}.wd-PROD{background:var(--prod)}.wd-CTI{background:var(--cti)}
 .wname{font-weight:600}
 .wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
 .xy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 62px;gap:6px;align-items:center}
@@ -803,13 +815,13 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
 #libfail{padding:14px max(3vw,14px);background:var(--acc);color:#fff}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:600px){.strip{gap:8px 10px}.brand{font-size:18px}.hbtn{padding:0 9px;font-size:13px}
- .kv{font-size:24px}.kpi.main .kv{font-size:34px}.wh{grid-template-columns:12px minmax(0,1fr) 124px 44px}
+ .kv{font-size:24px}.kpi.main .kv{font-size:34px}.wh{grid-template-columns:40px minmax(0,1fr) 112px 44px}
  .irow{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body data-mode="new">
 <header class="strip">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.2</span></div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.3</span></div>
   <div class="htools"><button class="hbtn" id="undo" disabled aria-label="Urungkan" title="Urungkan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hbtn" id="kmzBtn">Impor KMZ</button><button class="hbtn" id="smp">Contoh</button><button class="hbtn" id="rst">Baru</button></div>
   <input class="pname" id="pname" aria-label="Nama proyek" placeholder="Nama proyek" maxlength="80">
 </header>
@@ -831,7 +843,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
 
   <div class="sheet">
     <div class="stick">
-      <nav class="tabs" aria-label="Bagian"><a href="#koordinat">Koordinat</a><a href="#tapak" class="only-ex">Tapak eksisting</a><a href="#sumur">Sumur</a><a href="#parameter">Rig &amp; tapak</a><a href="#hasil">Hasil &amp; file</a><a href="#overlay">Referensi</a></nav>
+      <nav class="tabs" aria-label="Bagian"><a href="#koordinat">Koordinat</a><a href="#tapak" class="only-ex">Tapak eksisting</a><a href="#sumur">Sumur</a><a href="#parameter">Rig &amp; tapak</a><a href="#mto">MTO</a><a href="#hasil">Hasil &amp; file</a><a href="#overlay">Referensi</a><button class="tgl" id="foldAll" type="button">Lipat semua</button></nav>
       <section class="padbox" id="wellpad" aria-label="Wellpad">
         <div class="pchips" id="pchips" aria-label="Daftar wellpad"></div>
         <div class="padrow"><input id="padName" aria-label="Nama wellpad aktif" maxlength="60"><div class="seg" id="modeSeg" role="group" aria-label="Jenis perhitungan"><button data-v="new">Wellpad baru</button><button data-v="existing">Perluasan eksisting</button></div><button class="ib" id="delPad" aria-label="Hapus wellpad aktif" title="Hapus wellpad">×</button></div>
@@ -872,7 +884,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
 
     <section class="blk" id="sumur">
       <h2>Sumur <span class="count" id="wcount"></span></h2>
-      <p class="hint">Surface = wellhead di tapak. Subsurface = target/BHL. <span class="only-ex">Status “Eksisting” tidak dihitung kebutuhan area rig; “Baru” dan “kerja ulang” dihitung.</span></p>
+      <p class="hint">Surface = wellhead di tapak. Subsurface = target/BHL. Status “Eksisting” tidak dihitung area rig tetapi ikut dicek aturan slot; “Baru” dan “kerja ulang” dihitung. Ketuk panah untuk melipat kartu sumur.</p>
       <div id="wells"></div>
       <div class="btnrow"><button class="btn pri" data-a="addWell">+ Sumur</button><button class="btn" data-a="pickWell">Tambah dari peta</button></div>
       <details class="det" id="impW"><summary>Impor daftar sumur (Excel / CSV / tempel)</summary>
@@ -915,7 +927,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
         <div><span class="lab">Bentuk tapak</span><div class="seg" id="shapeSeg" role="group" aria-label="Bentuk tapak"><button data-v="rect">Persegi</button><button data-v="union">Gabungan rig</button></div></div>
         <div><span class="lab">Akses otomatis di</span><div class="seg" id="flipSeg" role="group" aria-label="Sisi akses otomatis"><button data-v="0">Kanan baris</button><button data-v="1">Kiri baris</button></div></div>
         <div><label class="lab" for="clear">Clearance keliling (m)</label><input id="clear" inputmode="decimal"></div>
-        <div><label class="lab" for="spacing">Spasi min. wellhead (m)</label><input id="spacing" inputmode="decimal"></div>
+        <div><span class="lab">Slot sumur (m) — kiri-kanan × depan-belakang</span><div class="slotbox"><input id="slotW" inputmode="decimal" aria-label="Lebar slot sumur, kiri-kanan"><span>×</span><input id="slotL" inputmode="decimal" aria-label="Panjang slot sumur, depan-belakang"></div></div>
       </div>
       <h3>Tambahan perluasan per sisi (m) <span class="count">— bentuk persegi</span></h3>
       <div class="row3">
@@ -926,6 +938,24 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
       </div>
     </section>
 
+    <section class="blk" id="mto">
+      <h2>MTO</h2>
+      <p class="hint">Perkiraan volume pekerjaan sipil tapak dari luas area baru (wellpad baru, atau area perluasan) dan keliling tapak. Tebal lapisan masih angka contoh — sesuaikan dengan spesifikasi.</p>
+      <div id="mtoTable"></div>
+      <details class="det"><summary>Parameter MTO</summary>
+        <div class="row3">
+          <div><label class="lab" for="mStrip">Tebal kupasan humus (m)</label><input id="mStrip" data-m="strip" inputmode="decimal"></div>
+          <div><label class="lab" for="mFill">Tebal timbunan rata-rata (m)</label><input id="mFill" data-m="fill" inputmode="decimal"></div>
+          <div><label class="lab" for="mSurf">Tebal perkerasan sirtu/laterit (m)</label><input id="mSurf" data-m="surf" inputmode="decimal"></div>
+          <div><label class="lab" for="mLap">Overlap geotekstil (%)</label><input id="mLap" data-m="lap" inputmode="decimal"></div>
+          <div><label class="lab" for="mCellar">Cellar per sumur bor</label><input id="mCellar" data-m="cellar" inputmode="decimal"></div>
+          <div><label class="lab" for="mAnchor">Angkur guy wire per sumur bor</label><input id="mAnchor" data-m="anchor" inputmode="decimal"></div>
+          <div><span class="lab">Geotekstil</span><div class="seg" id="geoSeg" role="group" aria-label="Geotekstil"><button data-v="1">Pakai</button><button data-v="0">Tidak</button></div></div>
+        </div>
+        <p class="hint">Isi 0 untuk item yang tidak dipakai. Timbunan memakai tebal rata-rata karena data elevasi belum ada.</p>
+      </details>
+    </section>
+
     <section class="blk" id="hasil">
       <h2>Hasil &amp; file</h2>
       <p class="hint">Luas dihitung planimetris pada grid UTM, sama seperti di CAD.</p>
@@ -934,7 +964,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
       <div id="outTable"></div>
       <div class="btnrow">
         <button class="btn pri" data-x="zip">Unduh paket ZIP</button>
-        <button class="btn" data-x="csv">Unduh CSV</button>
+        <button class="btn" data-x="xlsx">Unduh Excel</button>
         <button class="btn" data-x="json">Simpan proyek</button>
         <button class="btn" data-x="open">Buka proyek</button>
         <button class="btn" data-x="kmz">Impor KMZ/KML</button>
@@ -944,7 +974,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
         <button class="btn" data-x="kml">Teks KML</button>
         <button class="btn" data-x="dxf">Teks DXF</button>
       </div>
-      <p class="hint" id="dlHint">Paket ZIP berisi KML (Google Earth), DXF (AutoCAD, koordinat UTM), CSV, dan file proyek — semua wellpad. “Buka proyek” juga menerima file .kmz/.kml dan .xlsx/.csv.</p>
+      <p class="hint" id="dlHint">Excel berisi sheet Ringkasan, MTO (dengan rumus), Sumur, Koordinat, dan Parameter. Paket ZIP berisi Excel, KML (Google Earth), DXF (AutoCAD, koordinat UTM), CSV, dan file proyek — semua wellpad. “Buka proyek” juga menerima file .kmz/.kml dan .xlsx/.csv.</p>
       <details class="det"><summary>Buka dari teks (jika file tidak bisa dipilih)</summary><p class="hint">Buka file .json di app Files → pilih semua teks → Salin, lalu tempel di sini.</p><textarea id="txtIn" aria-label="Tempel isi file proyek"></textarea><div class="btnrow"><button class="btn pri" id="txtOpen">Buka</button></div></details>
       <div class="btnrow" style="align-items:center"><span class="hint" id="ver" style="margin:0"></span><button class="btn" id="upd" hidden>Perbarui app</button></div>
       <input type="file" id="fileIn" class="vh" tabindex="-1" aria-hidden="true">
@@ -995,11 +1025,13 @@ if(!window.L||!window.proj4||!window.polygonClipping){document.getElementById('l
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NF={};const nf=(v,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v);
-const VER='2.2 · 1 Des 2026',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const VER='2.3 · 1 Des 2026',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const RIGS={'550':'550 HP','750':'750 HP','WO':'Workover'};
 const RIGF=['f','b','l','r','dd','dw'];
 const RIGDEF={'550':{f:40,b:35,l:41.5,r:29,dd:5,dw:48},'750':{f:45,b:40,l:45,r:32,dd:0,dw:0},'WO':{f:20,b:15,l:12.5,r:12.5,dd:0,dw:0}};
 const TYPES={PROD:'Producer',CTI:'CTI'};
+const MTODEF={strip:0.2,fill:0.5,surf:0.3,lap:10,geo:1,cellar:1,anchor:4};
+const MTOI=[['clear','Pembersihan lahan (clearing & grubbing)','m²'],['strip','Pengupasan tanah humus','m³'],['fill','Timbunan tanah dipadatkan','m³'],['surf','Perkerasan sirtu/laterit','m³'],['geo','Geotekstil','m²'],['ditch','Saluran drainase keliling','m'],['cellar','Cellar sumur','unit'],['anchor','Angkur guy wire rig','unit']];
 const STAT={new:'Baru (bor)',exist:'Eksisting',wo:'Eksisting – kerja ulang'};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const num=v=>{const n=parseNum(v);return Number.isFinite(n)?n:0};
@@ -1008,8 +1040,8 @@ const readAs=(f,kind)=>new Promise((res,rej)=>{const r=new FileReader();r.onload
 const errName=e=>(e&&(e.name||e.message))||'error';
 const onFile=(id,fn)=>$(id).addEventListener('change',async e=>{const inp=e.target,f=inp.files&&inp.files[0];if(!f)return;toast(`Membaca ${f.name} (${Math.max(1,Math.round(f.size/1024))} KB)…`);try{await fn(f)}finally{setTimeout(()=>{try{inp.value=''}catch(_){}},300)}});
 const blankPad=(o={})=>({id:uid(),name:o.name||'Wellpad 1',mode:o.mode==='existing'?'existing':'new',shape:'rect',existing:[],wells:[],az:'',flip:false,clear:0,ext:{f:0,b:0,l:0,r:0}});
-const blank=()=>{const p=blankPad();return {v:2,sample:false,name:'Proyek baru',crs:{sys:'WGS84',type:'UTM',zone:47,south:false},towgs:[-24,-15,5,0,0,0,0],spacing:10,rigs:clone(RIGDEF),pads:[p],active:p.id,refs:[],showRefs:true}};
-let S,hist=[],RA={},R=null,pick=null,base=null,ovLayer=null,ovURL=null,wDest='auto',impK=null,impMode='replace';
+const blank=()=>{const p=blankPad();return {v:2,sample:false,name:'Proyek baru',crs:{sys:'WGS84',type:'UTM',zone:47,south:false},towgs:[-24,-15,5,0,0,0,0],slot:{w:8,l:8},mto:{...MTODEF},rigs:clone(RIGDEF),pads:[p],active:p.id,refs:[],showRefs:true}};
+let openW=new Map(),S,hist=[],RA={},R=null,pick=null,base=null,ovLayer=null,ovURL=null,wDest='auto',impK=null,impMode='replace';
 const P=()=>S.pads.find(p=>p.id===S.active)||S.pads[0];
 const dlP=(async()=>{try{if(window.claude&&typeof window.claude.use==='function')return await window.claude.use('downloads')}catch(_){return null}return undefined})();
 
@@ -1063,7 +1095,7 @@ function compute(pad){
   const sw=ws.filter(x=>x.S),pts=[...ex,...sw.map(x=>x.S)];
   const miss=pad.wells.length-sw.length;if(miss)out.warn.push(`${miss} sumur belum punya koordinat surface.`);
   for(const x of ws){const i={};if(x.S&&x.T){const dE=x.T[0]-x.S[0],dN=x.T[1]-x.S[1];i.dep=Math.hypot(dE,dN);i.az=azOf(dE,dN);const t=num(x.w.tvd);if(t>0)i.inc=Math.atan(i.dep/t)*180/Math.PI}out.info[x.w.id]=i}
-  for(let a=0;a<sw.length;a++)for(let b=a+1;b<sw.length;b++){const d=Math.hypot(sw[a].S[0]-sw[b].S[0],sw[a].S[1]-sw[b].S[1]);for(const k of [a,b]){const i=out.info[sw[k].w.id];i.near=Math.min(i.near??Infinity,d)}if(d<num(S.spacing)-1e-3)out.warn.push(`Jarak ${sw[a].w.name} – ${sw[b].w.name} ${nf(d,2)} m, di bawah spasi minimum ${nf(num(S.spacing),1)} m.`)}
+  for(let a=0;a<sw.length;a++)for(let b=a+1;b<sw.length;b++){const d=Math.hypot(sw[a].S[0]-sw[b].S[0],sw[a].S[1]-sw[b].S[1]);for(const k of [a,b]){const i=out.info[sw[k].w.id];i.near=Math.min(i.near??Infinity,d)}}
   if(!pts.length){out.empty=true;return out}
   const O=[pts.reduce((s,p)=>s+p[0],0)/pts.length,pts.reduce((s,p)=>s+p[1],0)/pts.length];
   const loc=p=>[p[0]-O[0],p[1]-O[1]],G=p=>Q([p[0]+O[0],p[1]+O[1]]),toLL=mp=>mp.map(p=>p.map(r=>r.map(G)));
@@ -1076,7 +1108,11 @@ function compute(pad){
   const fromR=([x,y])=>[x*xv[0]+y*yv[0],x*xv[1]+y*yv[1]];
   const box=([x0,x1,y0,y1])=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(fromR);
   const parts=(x,y,r,c)=>{const l=num(r.l),rr=num(r.r),f=num(r.f),b=num(r.b),dd=num(r.dd),dw=num(r.dw);const a=[[x-l-c,x+rr+c,y-f-c,y+b+c]];if(dd>0&&dw>0)a.push([x-l-c,x-l+Math.min(dw,l+rr)+c,y-f-dd-c,y-f]);return a};
-  const counted=sw.filter(x=>pad.mode==='new'||x.w.status!=='exist');out.counted=counted.length;
+  const sW=Math.max(0,num(S.slot?.w)),sL=Math.max(0,num(S.slot?.l)),rs=sw.map(x=>({x,r:toR(x.S)}));out.slots=[];
+  if(sW>0&&sL>0){for(let a=0;a<rs.length;a++)for(let b=a+1;b<rs.length;b++){const p=rs[a],q=rs[b];if(p.x.w.status==='exist'&&q.x.w.status==='exist')continue;const dx=Math.abs(p.r[0]-q.r[0]),dy=Math.abs(p.r[1]-q.r[1]);
+      if(dx<sW-1e-3&&dy<sL-1e-3){out.warn.push(`Slot ${p.x.w.name} – ${q.x.w.name} bertumpuk (selisih ${nf(dx,1)} × ${nf(dy,1)} m; aturan ${nf(sW,1)} × ${nf(sL,1)} m).`);for(const [k,o2] of [[p,q],[q,p]]){const i=out.info[k.x.w.id];(i.slotBad=i.slotBad||[]).push(o2.x.w.name)}}}
+    for(const k of rs)out.slots.push({ll:[box([k.r[0]-sW/2,k.r[0]+sW/2,k.r[1]-sL/2,k.r[1]+sL/2]).map(G)],bad:!!out.info[k.x.w.id].slotBad})}
+  const counted=sw.filter(x=>x.w.status!=='exist');out.counted=counted.length;out.nNew=sw.filter(x=>x.w.status==='new').length;
   const c=Math.max(0,num(pad.clear)),e=pad.ext||{};let reqMP=null;
   if(counted.length){
     let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;const all=[];
@@ -1097,6 +1133,7 @@ function compute(pad){
     else{finalMP=[[normR(exL)]];out.aFinal=out.aEx}
     for(const x of sw)if(x.w.status!=='new'&&!inPoly(loc(x.S),exL))out.warn.push(`${x.w.name} berstatus eksisting tetapi berada di luar tapak eksisting.`);
   }else{out.noEx=true;out.warn.push(ex.length?'Tapak eksisting butuh minimal 3 titik sudut.':'Titik sudut tapak eksisting belum diisi — luas perluasan belum bisa dihitung.')}
+  const perim=r=>{let t=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];t+=Math.hypot(q[0]-p[0],q[1]-p[1])}return t};out.per=finalMP?finalMP.reduce((t,p)=>t+perim(p[0]),0):0;
   out.final=finalMP?toLL(finalMP):null;out.exp=expMP&&expMP.length?toLL(expMP):null;out.req=reqMP?toLL(reqMP):null;
   const cr=(finalMP||reqMP)?(finalMP||reqMP)[0][0]:null;if(cr){const t=cr.reduce((a,p)=>p[1]>a[1]?p:a,cr[0]),l=cr.reduce((a,p)=>p[0]<a[0]?p:a,cr[0]),r=cr.reduce((a,p)=>p[0]>a[0]?p:a,cr[0]);out.top=G([(l[0]+r[0])/2,t[1]])}out.center=cr?G([cr.reduce((s,p)=>s+p[0],0)/cr.length,cr.reduce((s,p)=>s+p[1],0)/cr.length]):(sw[0]?sw[0].w.s:pad.existing[0]);
   return out;
@@ -1119,7 +1156,7 @@ function normalize(o){const b=blank();if(!o||typeof o!=='object')return b;const 
   else{const az=parseNum(o.pad?.az);pads=[normPad({name:o.name,mode:o.mode,existing:o.existing,wells:o.wells,clear:o.pad?.clear,ext:o.pad?.ext,az:Number.isFinite(az)?String(((az+90+(o.pad?.flip?180:0))%360+360)%360):'',flip:o.pad?.flip},0)]}
   const s={...b,name:String(o.name??b.name).slice(0,80),sample:!!o.sample,
     crs:{sys:o.crs?.sys==='ID74'?'ID74':'WGS84',type:o.crs?.type==='GEO'?'GEO':'UTM',zone:Math.min(60,Math.max(1,parseInt(o.crs?.zone)||47)),south:!!o.crs?.south},
-    towgs:Array.isArray(o.towgs)&&o.towgs.length===7?o.towgs.map(v=>Number(v)||0):b.towgs,spacing:o.spacing??10,rigs,pads,
+    towgs:Array.isArray(o.towgs)&&o.towgs.length===7?o.towgs.map(v=>Number(v)||0):b.towgs,slot:{w:Number.isFinite(+o.slot?.w)&&o.slot?.w!==''?+o.slot.w:8,l:Number.isFinite(+o.slot?.l)&&o.slot?.l!==''?+o.slot.l:8},mto:Object.fromEntries(Object.keys(MTODEF).map(k=>[k,Number.isFinite(+o.mto?.[k])&&o.mto?.[k]!==''&&o.mto?.[k]!=null?+o.mto[k]:MTODEF[k]])),rigs,pads,
     refs:Array.isArray(o.refs)?o.refs.filter(r=>r&&['poly','line','point'].includes(r.kind)&&(r.kind==='point'?validLL(r.ll):Array.isArray(r.ll)&&r.ll.length>=2&&r.ll.every(validLL))).map(r=>({name:String(r.name||'').slice(0,80),folder:String(r.folder||'').slice(0,120),kind:r.kind,ll:r.ll})):[],showRefs:o.showRefs!==false};
   const ai=Array.isArray(o.pads)?o.pads.findIndex(p=>p&&p.id===o.active):-1;s.active=pads[ai>=0?ai:0].id;
   return s}
@@ -1171,6 +1208,7 @@ function renderMap(){
   for(const pad of S.pads){const o=RA[pad.id];if(!o||o.empty)continue;const act=pad.id===S.active,dm=act?'':' dim',sel=()=>setActive(pad.id);
     if(pad.mode==='existing'){if(o.exLL)L.polygon(o.exLL.map(sw),{className:'lf-ex'+dm}).on('click',sel).bindTooltip('Tapak eksisting').addTo(draw);
       if(act)pad.existing.forEach((p,i)=>L.circleMarker(sw(p),{radius:4,className:'lf-vtx'}).bindTooltip('E'+(i+1)).addTo(draw))}
+    if(act&&o.slots)for(const q of o.slots)L.polygon(q.ll.map(r=>r.map(sw)),{className:'lf-slot'+(q.bad?' bad':''),fill:false,interactive:false}).addTo(draw);
     if(act)for(const f of o.foot)for(const p of f.ll)L.polygon(p.map(r=>r.map(sw)),{className:'lf-foot lf-r'+f.rig,fill:false,interactive:false}).addTo(draw);
     if(pad.mode==='existing'&&o.req&&(act||o.noEx))for(const p of o.req)L.polygon(p.map(r=>r.map(sw)),{className:'lf-req'+dm,fill:false}).on('click',sel).bindTooltip(esc(pad.name)+' · area kebutuhan rig').addTo(draw);
     if(o.exp)for(const p of o.exp)L.polygon(p.map(r=>r.map(sw)),{className:'lf-exp'+dm}).on('click',sel).bindTooltip(esc(pad.name)+' · perluasan').addTo(draw);
@@ -1212,7 +1250,7 @@ function renderPads(){const a=P();
 function renderControls(){const a=P();
   $('#pname').value=S.name;segSet('sysSeg',S.crs.sys);segSet('typeSeg',S.crs.type);segSet('hemSeg',S.crs.south?'S':'N');segSet('flipSeg',a.flip?1:0);segSet('shapeSeg',a.shape);
   $('#zone').innerHTML=Array.from({length:60},(_,i)=>i+1).filter(z=>(z>=45&&z<=55)||z===S.crs.zone).map(z=>`<option${z===S.crs.zone?' selected':''}>${z}</option>`).join('');
-  $('#az').value=a.az;$('#clear').value=a.clear;$('#spacing').value=S.spacing;for(const i of $$('[data-e]'))i.value=a.ext[i.dataset.e];
+  $('#az').value=a.az;$('#clear').value=a.clear;$('#slotW').value=S.slot.w;$('#slotL').value=S.slot.l;for(const i of $$('[data-m]'))i.value=S.mto[i.dataset.m];segSet('geoSeg',num(S.mto.geo)?1:0);for(const i of $$('[data-e]'))i.value=a.ext[i.dataset.e];
   $('#tw').innerHTML=['dX (m)','dY (m)','dZ (m)','rX (″)','rY (″)','rZ (″)','dS (ppm)'].map((t,i)=>`<label><span class="lab">${t}</span><input data-tw="${i}" inputmode="decimal" value="${esc(S.towgs[i])}"></label>`).join('');
   const [ax,ay]=axes(),im=isGeo()?'text':'decimal';$('#hx').textContent=ax;$('#hy').textContent=ay;$('#cvXl').textContent=ax;$('#cvYl').textContent=ay;
   [['ovX1l','Kiri-atas '+ax],['ovY1l','Kiri-atas '+ay],['ovX2l','Kanan-bawah '+ax],['ovY2l','Kanan-bawah '+ay]].forEach(([i,t])=>$('#'+i).textContent=t);
@@ -1224,17 +1262,21 @@ function renderCorners(){const geo=isGeo(),[ax,ay]=axes(),im=geo?'text':'decimal
   $('#corners').innerHTML=ex.length?ex.map((ll,i)=>{const c=toC(ll);return `<div class="crow" data-i="${i}"><span class="ci">E${i+1}</span><input data-f="x" inputmode="${im}" value="${fmtC(c[0],geo)}" aria-label="E${i+1} ${ax}"><input data-f="y" inputmode="${im}" value="${fmtC(c[1],geo)}" aria-label="E${i+1} ${ay}"><button class="ib" data-a="delc" aria-label="Hapus E${i+1}">×</button></div>`}).join(''):'<p class="empty">Belum ada titik sudut.</p>'}
 function renderWells(){const geo=isGeo(),[ax,ay]=axes(),im=geo?'text':'decimal',ws=P().wells;$('#wcount').textContent=ws.length?`(${ws.length})`:'';
   const xy=(w,k,lab)=>{const c=w[k]?toC(w[k]):[NaN,NaN],on=pick&&pick.id===w.id&&pick.k===k;return `<div class="xy"><span class="k">${lab}</span><input data-f="${k}x" inputmode="${im}" placeholder="${ax}" value="${fmtC(c[0],geo)}" aria-label="${lab} ${ax}"><input data-f="${k}y" inputmode="${im}" placeholder="${ay}" value="${fmtC(c[1],geo)}" aria-label="${lab} ${ay}"><button class="pb${on?' on':''}" data-a="pick-${k}" aria-label="Ambil ${lab} ${esc(w.name)} dari peta">Peta</button></div>`};
-  $('#wells').innerHTML=ws.length?ws.map(w=>`<article class="well" data-id="${w.id}">
-    <div class="wh"><i class="wdot wd-${w.type}"></i><input class="wname" data-f="name" value="${esc(w.name)}" aria-label="Nama sumur" maxlength="40"><select data-f="type" aria-label="Tipe sumur">${opt(TYPES,w.type)}</select><button class="ib" data-a="del" aria-label="Hapus ${esc(w.name)}">×</button></div>
-    <div class="wg"><label><span class="lab">Rig</span><select data-f="rig">${opt(RIGS,w.rig)}</select></label><label class="only-ex"><span class="lab">Status</span><select data-f="status">${opt(STAT,w.status)}</select></label></div>
+  $('#wells').innerHTML=ws.length?ws.map(w=>`<article class="well${isOpen(w,P())?'':' fold'}" data-id="${w.id}">
+    <div class="wh"><button class="wt" type="button" data-a="wfold" aria-expanded="${isOpen(w,P())}" aria-label="Lipat atau buka ${esc(w.name)}"><i class="wdot wd-${w.type}"></i><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><input class="wname" data-f="name" value="${esc(w.name)}" aria-label="Nama sumur" maxlength="40"><select data-f="type" aria-label="Tipe sumur">${opt(TYPES,w.type)}</select><button class="ib" data-a="del" aria-label="Hapus ${esc(w.name)}">×</button></div>
+    <div class="wg"><label><span class="lab">Rig</span><select data-f="rig">${opt(RIGS,w.rig)}</select></label><label><span class="lab">Status</span><select data-f="status">${opt(STAT,w.status)}</select></label></div>
+    <div class="wsum"></div>
     ${xy(w,'s','Surface (wellhead)')}${xy(w,'t','Subsurface / target')}
     <div class="wf"><label><span class="lab">TVD (m)</span><input data-f="tvd" inputmode="decimal" value="${esc(w.tvd)}"></label><output class="calc"></output></div></article>`).join(''):'<p class="empty">Belum ada sumur di wellpad ini. Tambah manual, ketuk peta, atau impor dari Excel/KMZ.</p>';
   updCalc()}
+const isOpen=(w,pad)=>openW.has(w.id)?openW.get(w.id):pad.wells.length<=2;
 function updCalc(){const pad=P();for(const card of $$('#wells .well')){const i=R.info[card.dataset.id]||{},w=pad.wells.find(x=>x.id===card.dataset.id);if(!w)continue;const p=[];
   if(i.dep!=null)p.push(i.dep<1?'Vertikal (surface = target)':`Departure ${nf(i.dep,1)} m · az ${nf(i.az,1)}°`+(i.inc!=null?` · inklinasi rata-rata ${nf(i.inc,1)}°`:''));else p.push(w.s?'Target belum diisi':'Surface belum diisi');
-  if(i.near!=null&&Number.isFinite(i.near))p.push(i.near<num(S.spacing)-1e-3?`<span class="w">Jarak ke sumur terdekat ${nf(i.near,2)} m</span>`:`Jarak ke sumur terdekat ${nf(i.near,2)} m`);
-  if(pad.mode==='existing')p.push(w.status==='exist'?'Tidak dihitung area rig':`Dihitung: rig ${RIGS[w.rig]}`);
-  $('.calc',card).innerHTML=p.join('<br>');$('.wdot',card).className='wdot wd-'+w.type}}
+  const sb=i.slotBad?`<span class="w">Slot bertumpuk dengan ${esc(i.slotBad.join(', '))}</span>`:'';
+  if(sb)p.push(sb);else if(i.near!=null&&Number.isFinite(i.near))p.push(`Jarak ke sumur terdekat ${nf(i.near,2)} m · slot aman`);
+  p.push(w.status==='exist'?'Tidak dihitung area rig':`Dihitung: rig ${RIGS[w.rig]}`);
+  $('.calc',card).innerHTML=p.join('<br>');
+  $('.wsum',card).innerHTML=[esc(TYPES[w.type]),esc(RIGS[w.rig]),esc(STAT[w.status]),i.dep!=null?(i.dep<1?'vertikal':`departure ${nf(i.dep,0)} m`):(w.s?'target kosong':'surface kosong')].join(' · ')+(sb?'<br>'+sb:'');$('.wdot',card).className='wdot wd-'+w.type}}
 const rigArea=r=>(num(r.f)+num(r.b))*(num(r.l)+num(r.r))+num(r.dd)*Math.min(num(r.dw),num(r.l)+num(r.r));
 function renderRigs(){const lb={f:'depan',b:'belakang',l:'kiri',r:'kanan'};$('#rigtab').innerHTML=`<table class="rt"><thead><tr><th>Rig</th><th>Depan</th><th>Belakang</th><th>Kiri</th><th>Kanan</th></tr></thead><tbody>${Object.keys(RIGS).map(k=>{const r=S.rigs[k];return `<tr class="main" data-k="${k}"><th scope="row">${RIGS[k]}<small class="ra">${nf(rigArea(r),0)} m²</small></th>${['f','b','l','r'].map(f=>`<td><input data-f="${f}" inputmode="decimal" value="${esc(r[f])}" aria-label="${RIGS[k]} ${lb[f]}"></td>`).join('')}</tr><tr class="sub" data-k="${k}"><td colspan="5"><span class="ext">Tambahan depan: dalam <input data-f="dd" inputmode="decimal" value="${esc(r.dd)}" aria-label="${RIGS[k]} tambahan depan, kedalaman"> m, lebar dari kiri <input data-f="dw" inputmode="decimal" value="${esc(r.dw)}" aria-label="${RIGS[k]} tambahan depan, lebar"> m</span></td></tr>`}).join('')}</tbody></table>`}
 const modeLab=m=>m==='new'?'Wellpad baru':'Perluasan eksisting';
@@ -1269,8 +1311,15 @@ function renderCrsHint(){const f=P().wells.find(w=>w.s)?.s||P().existing[0];let 
 function renderConv(){const p=parsePair($('#cvX').value,$('#cvY').value),el=$('#cvOut');if(!p){el.innerHTML='';return}let ll;try{ll=fromC(p)}catch(e){el.innerHTML='';return}
   const z=S.crs.zone,s=S.crs.south,rows=[['WGS84 Geografis',{sys:'WGS84',type:'GEO'}],[`WGS84 UTM ${z}${s?'S':'N'}`,{sys:'WGS84',type:'UTM',zone:z,south:s}],['ID74 Geografis',{sys:'ID74',type:'GEO'}],[`ID74 UTM ${z}${s?'S':'N'}`,{sys:'ID74',type:'UTM',zone:z,south:s}]];
   el.innerHTML=rows.map(([n,c])=>{const v=toC(ll,c),g=c.type==='GEO';return `<div><span>${n}</span><span>${g?`${v[1].toFixed(8)}, ${v[0].toFixed(8)}`:`${v[0].toFixed(2)}, ${v[1].toFixed(2)}`}</span></div>`}).join('')+'<div><span class="lab" style="margin:0">Geografis ditulis Lat, Long</span></div>'}
+function mtoOf(pad,o){if(!o||o.empty)return null;const m=S.mto,A=pad.mode==='new'?o.aFinal:(o.noEx?null:o.aExp),per=A==null?null:(A>0.5?o.per:0),n=o.nNew||0;
+  return {A,per,n,v:{clear:A,strip:A==null?null:A*num(m.strip),fill:A==null?null:A*num(m.fill),surf:A==null?null:A*num(m.surf),geo:A==null?null:A*(1+num(m.lap)/100)*(num(m.geo)?1:0),ditch:per,cellar:n*num(m.cellar),anchor:n*num(m.anchor)}}}
+const mtoFmt=(v,u)=>v==null?'–':nf(v,u==='unit'?0:1);
+function renderMTO(){const pad=P(),cur=mtoOf(pad,R),tot={};let any=false;
+  for(const p of S.pads){const r=mtoOf(p,RA[p.id]);if(!r)continue;for(const [k] of MTOI){if(r.v[k]!=null){tot[k]=(tot[k]||0)+r.v[k];any=true}}}
+  const base=cur?(cur.A==null?'<p class="mtob warn" style="padding:0;list-style:none">Isi tapak eksisting wellpad ini agar MTO-nya bisa dihitung.</p>':`<p class="mtob">Dasar ${esc(pad.name)}: luas area baru <b>${nf(cur.A,0)} m²</b> · keliling tapak <b>${nf(cur.per||0,1)} m</b> · sumur bor baru <b>${cur.n}</b></p>`):'';
+  $('#mtoTable').innerHTML=(cur||any)?base+`<div class="scroll"><table class="ot"><thead><tr><th>Item</th><th>Satuan</th><th class="num">Wellpad aktif</th><th class="num">Total proyek</th></tr></thead><tbody>${MTOI.map(([k,l,u])=>`<tr><td>${l}</td><td>${u}</td><td class="num">${cur?mtoFmt(cur.v[k],u):'–'}</td><td class="num">${tot[k]!=null?mtoFmt(tot[k],u):'–'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">Belum ada data untuk MTO.</p>'}
 function computeAll(){RA={};for(const p of S.pads)RA[p.id]=compute(p);R=RA[P().id]}
-function refresh(){computeAll();renderSched();renderMap();renderOut();renderSummary();updCalc();renderCrsHint();renderPads();$('#undo').disabled=!hist.length;
+function refresh(){computeAll();renderSched();renderMap();renderOut();renderSummary();renderMTO();updCalc();renderCrsHint();renderPads();$('#undo').disabled=!hist.length;
   for(const tr of $$('#rigtab tr.main')){$('.ra',tr).textContent=nf(rigArea(S.rigs[tr.dataset.k]),0)+' m²'}}
 function renderAll(){computeAll();renderPads();renderControls();renderCorners();renderWells();renderRigs();renderConv();renderRefs();refresh();renderGrid()}
 
@@ -1292,7 +1341,9 @@ $('#zone').onchange=e=>commit(()=>S.crs.zone=+e.target.value,{lists:true,keepSam
 $('#pname').onchange=e=>commit(()=>S.name=e.target.value.trim()||'Proyek');
 $('#az').onchange=e=>{const v=e.target.value.trim(),n=parseNum(v);commit(()=>P().az=v===''||!Number.isFinite(n)?'':String(((n%360)+360)%360));e.target.value=P().az};
 $('#clear').onchange=e=>commit(()=>P().clear=Math.max(0,num(e.target.value)));
-$('#spacing').onchange=e=>commit(()=>S.spacing=num(e.target.value));
+$('#slotW').onchange=e=>commit(()=>S.slot.w=Math.max(0,num(e.target.value)));$('#slotL').onchange=e=>commit(()=>S.slot.l=Math.max(0,num(e.target.value)));
+for(const i of $$('[data-m]'))i.onchange=e=>commit(()=>S.mto[i.dataset.m]=Math.max(0,num(e.target.value)));
+segOn('geoSeg',v=>commit(()=>S.mto.geo=+v,{lists:true}));
 for(const i of $$('[data-e]'))i.onchange=e=>commit(()=>P().ext[i.dataset.e]=num(e.target.value));
 $('#tw').addEventListener('change',e=>{const i=e.target.dataset.tw;if(i!=null)commit(()=>S.towgs[+i]=num(e.target.value),{lists:true,keepSample:true})});
 $('#rigtab').addEventListener('change',e=>{const tr=e.target.closest('tr[data-k]');if(tr&&e.target.dataset.f)commit(()=>S.rigs[tr.dataset.k][e.target.dataset.f]=Math.max(0,num(e.target.value)))});
@@ -1308,7 +1359,8 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.data
   else if(a==='pickCorner')startPick({k:'corner'});
   else if(a==='clearCorners'){if(pad.existing.length)commit(()=>pad.existing=[],{lists:true})}
   else if(a==='delc'){const row=e.target.closest('.crow'),i=row.dataset.i;if(i==='new')row.remove();else commit(()=>pad.existing.splice(+i,1),{lists:true})}
-  else if(a==='addWell'){commit(()=>pad.wells.push(newWell({},pad)),{lists:true});$('#wells .well:last-child .wname')?.focus()}
+  else if(a==='addWell'){const nw=newWell({},pad);openW.set(nw.id,true);commit(()=>pad.wells.push(nw),{lists:true});$('#wells .well:last-child .wname')?.focus()}
+  else if(a==='wfold'){const card=e.target.closest('.well'),w=pad.wells.find(x=>x.id===card.dataset.id);if(!w)return;const o=!isOpen(w,pad);openW.set(w.id,o);card.classList.toggle('fold',!o);e.target.closest('.wt').setAttribute('aria-expanded',String(o))}
   else if(a==='pickWell')startPick({k:'well'});
   else{const card=e.target.closest('.well');if(!card)return;const w=pad.wells.find(x=>x.id===card.dataset.id);if(!w)return;
     if(a==='del')commit(()=>pad.wells=pad.wells.filter(x=>x!==w),{lists:true});
@@ -1464,6 +1516,56 @@ function dxf(){const C=projStr(),Pp=ll=>fwd(LL,C,ll),a=[];const add=(...x)=>a.pu
       const first=o.final?.[0]?.[0]?.[0];if(first)tx(first,`${pad.name} | Luas ${pad.mode==='new'?'wellpad':'setelah perluasan'} ${o.aFinal.toFixed(2)} m2${pad.mode==='existing'&&!o.noEx?` | perluasan ${o.aExp.toFixed(2)} m2`:''}`,'TEKS',2.5,0,4)}
     for(const w of pad.wells){if(!w.s)continue;const col=w.type==='CTI'?1:5;ci(w.s,0.75,'SUMUR_'+w.type,col);tx(w.s,w.name,'TEKS',1.5);if(w.t){ln(w.s,w.t,'LINTASAN',col);ci(w.t,2,'TARGET',col);tx(w.t,w.name+' BHL','TEKS',2)}}}
   add(0,'ENDSEC',0,'EOF');return a.join('\r\n')+'\r\n'}
+let exP=null;const loadExcel=()=>exP||(exP=new Promise((res,rej)=>{if(window.ExcelJS)return res(window.ExcelJS);const s=document.createElement('script');s.src=EXCELJS_URL;s.onload=()=>window.ExcelJS?res(window.ExcelJS):rej(new Error('x'));s.onerror=()=>{exP=null;rej(new Error('x'))};document.head.append(s)}));
+function xlData(){const geo=isGeo(),[ax,ay]=axes(),r2=v=>Number.isFinite(v)?Math.round(v*100)/100:null,cf=v=>Number.isFinite(v)?(geo?Math.round(v*1e8)/1e8:Math.round(v*1000)/1000):null;
+  const sum=S.pads.map(p=>{const o=RA[p.id]||{},e=o.empty;return [p.name,modeLab(p.mode),p.wells.length,e?0:(o.nNew||0),e||!o.aFinal?null:r2(o.aFinal),p.mode==='existing'&&!e&&!o.noEx?r2(o.aEx):null,p.mode==='existing'&&!e&&!o.noEx?r2(o.aExp):null,e?null:r2(o.aReq),o.dims?`${o.dims.L.toFixed(1)} × ${o.dims.W.toFixed(1)}`:'',e?null:r2(o.az),e||!o.per?null:r2(o.per)]});
+  const coords=[];for(const p of S.pads)for(const g of groups(p,RA[p.id]))for(const t of g.pts){const c=toC(t.ll);coords.push([p.name,g.t,t.id,cf(c[0]),cf(c[1]),Math.round(t.ll[1]*1e8)/1e8,Math.round(t.ll[0]*1e8)/1e8])}
+  const wells=[];for(const p of S.pads)for(const w of p.wells){const s=w.s?toC(w.s):[NaN,NaN],t=w.t?toC(w.t):[NaN,NaN],i=(RA[p.id]||{}).info?.[w.id]||{};wells.push([p.name,w.name,TYPES[w.type],RIGS[w.rig],STAT[w.status],cf(s[0]),cf(s[1]),cf(t[0]),cf(t[1]),w.tvd===''?null:num(w.tvd),i.dep!=null?r2(i.dep):null,i.az!=null?r2(i.az):null,i.inc!=null?r2(i.inc):null,i.near!=null&&Number.isFinite(i.near)?r2(i.near):null,i.slotBad?'Bertumpuk: '+i.slotBad.join(', '):(w.s?'Aman':'')])}
+  const mto=S.pads.map(p=>mtoOf(p,RA[p.id]));return {ax,ay,geo,sum,coords,wells,mto}}
+async function xlsxBlob(){const D=xlData(),title=`Wellpad by YMD — ${S.name}`,info=`${crsName()} · dibuat ${new Date().toLocaleDateString('id-ID')} · versi ${VER}`;
+  const prm=[['Tebal kupasan humus',S.mto.strip,'m'],['Tebal timbunan rata-rata',S.mto.fill,'m'],['Tebal perkerasan sirtu/laterit',S.mto.surf,'m'],['Overlap geotekstil',S.mto.lap,'%'],['Geotekstil dipakai (1 = ya, 0 = tidak)',num(S.mto.geo)?1:0,''],['Cellar per sumur bor',S.mto.cellar,'unit'],['Angkur guy wire per sumur bor',S.mto.anchor,'unit'],['Slot sumur kiri-kanan',S.slot.w,'m'],['Slot sumur depan-belakang',S.slot.l,'m']];
+  let E=null;try{E=await loadExcel()}catch(_){}
+  if(!E){const X=await loadXLSX(),wb=X.utils.book_new(),add=(n,aoa,w)=>{const ws=X.utils.aoa_to_sheet(aoa);ws['!cols']=w.map(c=>({wch:c}));X.utils.book_append_sheet(wb,ws,n)};
+    add('Ringkasan',[[title],[info],[],['Wellpad','Jenis','Sumur','Sumur bor baru','Luas tapak (m²)','Luas eksisting (m²)','Luas perluasan (m²)','Area kebutuhan rig (m²)','P × L rig (m)','Arah akses (°)','Keliling tapak (m)'],...D.sum],[34,18,8,10,14,14,14,16,14,10,12]);
+    add('MTO',[[`MTO pekerjaan sipil tapak — ${S.name}`],[],['Item','Satuan',...S.pads.map(p=>p.name),'Total'],...MTOI.map(([k,l,u])=>{const v=D.mto.map(m=>m&&m.v[k]!=null?Math.round(m.v[k]*100)/100:null);return [l,u,...v,Math.round(v.reduce((t,x)=>t+(x||0),0)*100)/100]})],[34,8,...S.pads.map(()=>16),14]);
+    add('Sumur',[['Wellpad','Sumur','Tipe','Rig','Status','Surface '+D.ax,'Surface '+D.ay,'Target '+D.ax,'Target '+D.ay,'TVD (m)','Departure (m)','Azimuth (°)','Inklinasi (°)','Jarak terdekat (m)','Cek slot'],...D.wells],[34,16,10,10,20,14,14,14,14,9,12,10,10,12,24]);
+    add('Koordinat',[['Wellpad','Kelompok','Titik',D.ax,D.ay,'Lat WGS84','Lon WGS84'],...D.coords],[34,24,16,16,16,14,14]);
+    add('Parameter',[['Parameter','Nilai','Satuan'],...prm],[36,10,8]);
+    return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+  const wb=new E.Workbook();wb.creator='Wellpad by YMD';wb.created=new Date();
+  const C='FF1240E0',B={style:'thin',color:{argb:'FFD3DAF0'}},BOR={top:B,left:B,bottom:B,right:B};
+  const sheet=(n,cols,hdrRow,head,rows,fmt,opt={})=>{const ws=wb.addWorksheet(n,{views:[{state:'frozen',ySplit:hdrRow,xSplit:opt.xs||0}]});ws.columns=cols.map(w=>({width:w}));
+    ws.getCell('A1').value=opt.title||title;ws.getCell('A1').font={bold:true,size:14,color:{argb:C}};ws.getCell('A2').value=opt.info||info;ws.getCell('A2').font={color:{argb:'FF566079'},size:10};
+    const hr=ws.getRow(hdrRow);head.forEach((h,i)=>{const c=hr.getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true};c.border=BOR});hr.height=32;
+    rows.forEach((r,ri)=>{const row=ws.getRow(hdrRow+1+ri);r.forEach((v,ci)=>{const c=row.getCell(ci+1);c.value=v==null?null:v;c.border=BOR;if(fmt[ci])c.numFmt=fmt[ci];if(typeof v==='number')c.alignment={horizontal:'right'}})});
+    if(opt.filter&&rows.length)ws.autoFilter={from:{row:hdrRow,column:1},to:{row:hdrRow+rows.length,column:head.length}};return ws};
+  const A2='#,##0.00',A0='#,##0',CO=D.geo?'0.00000000':'#,##0.000',DEG='0.00';
+  const ws1=sheet('Ringkasan',[36,18,8,10,15,15,15,17,15,11,13],4,['Wellpad','Jenis','Sumur','Sumur bor baru','Luas tapak (m²)','Luas eksisting (m²)','Luas perluasan (m²)','Area kebutuhan rig (m²)','P × L rig (m)','Arah akses (°)','Keliling tapak (m)'],D.sum,[null,null,A0,A0,A2,A2,A2,A2,null,DEG,A2]);
+  const tr=ws1.getRow(5+D.sum.length);tr.getCell(1).value='Total';[3,4,5,6,7,8,11].forEach(ci=>{const col=String.fromCharCode(64+ci),c=tr.getCell(ci);c.value={formula:`SUM(${col}5:${col}${4+D.sum.length})`,result:D.sum.reduce((t,r)=>t+(+r[ci-1]||0),0)};c.numFmt=ci<5?A0:A2});
+  tr.eachCell({includeEmpty:true},c=>{c.font={bold:true};c.border=BOR;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEEF2FF'}}});
+  ws1.getCell(`A${7+D.sum.length}`).value='Luas tapak wellpad perluasan = luas setelah perluasan. Wellpad perluasan tanpa titik tapak eksisting dibiarkan kosong.';ws1.getCell(`A${7+D.sum.length}`).font={italic:true,color:{argb:'FF566079'},size:10};
+  const PR=k=>`Parameter!$B$${5+prm.findIndex(r=>r[0]===k)}`;
+  const n=S.pads.length,last=String.fromCharCode(67+n),wsM=wb.addWorksheet('MTO',{views:[{state:'frozen',ySplit:4,xSplit:2}]});wsM.columns=[{width:40},{width:8},...S.pads.map(()=>({width:18})),{width:15}];
+  const colL=i=>{let s='',x=i+1;while(x>0){const m=(x-1)%26;s=String.fromCharCode(65+m)+s;x=Math.floor((x-1)/26)}return s};
+  wsM.getCell('A1').value=`MTO pekerjaan sipil tapak — ${S.name}`;wsM.getCell('A1').font={bold:true,size:14,color:{argb:C}};wsM.getCell('A2').value='Tebal dan jumlah per sumur diambil dari sheet Parameter. Kolom kosong = data belum lengkap (mis. tapak eksisting belum diisi).';wsM.getCell('A2').font={color:{argb:'FF566079'},size:10};
+  const hd=['Item','Satuan',...S.pads.map(p=>p.name),'Total'];hd.forEach((h,i)=>{const c=wsM.getRow(4).getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true};c.border=BOR});wsM.getRow(4).height=44;
+  const baseRows=[['Luas area baru','m²',m=>m&&m.A!=null?Math.round(m.A*100)/100:null],['Keliling tapak','m',m=>m&&m.per!=null?Math.round(m.per*100)/100:null],['Sumur bor baru','unit',m=>m?m.n:null]];
+  baseRows.forEach(([l,u,f],i)=>{const row=wsM.getRow(5+i);row.getCell(1).value=l;row.getCell(2).value=u;D.mto.forEach((m,j)=>{const c=row.getCell(3+j);c.value=f(m);c.numFmt=u==='unit'?A0:A2});row.eachCell({includeEmpty:true},c=>{c.border=BOR;c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFEEF2FF'}};c.font={italic:true}})});
+  const FX={clear:'{A}',strip:`{A}*${PR('Tebal kupasan humus')}`,fill:`{A}*${PR('Tebal timbunan rata-rata')}`,surf:`{A}*${PR('Tebal perkerasan sirtu/laterit')}`,geo:`{A}*(1+${PR('Overlap geotekstil')}/100)*${PR('Geotekstil dipakai (1 = ya, 0 = tidak)')}`,ditch:'{P}',cellar:`{N}*${PR('Cellar per sumur bor')}`,anchor:`{N}*${PR('Angkur guy wire per sumur bor')}`};
+  MTOI.forEach(([k,l,u],i)=>{const rn=8+i,row=wsM.getRow(rn);row.getCell(1).value=l;row.getCell(2).value=u;
+    D.mto.forEach((m,j)=>{const cl=colL(2+j),c=row.getCell(3+j);const ok=m&&(k==='cellar'||k==='anchor'?true:m.A!=null);if(ok)c.value={formula:FX[k].replace('{A}',cl+'5').replace('{P}',cl+'6').replace('{N}',cl+'7'),result:m.v[k]||0};c.numFmt=u==='unit'?A0:A2});
+    const tc=row.getCell(3+n);tc.value={formula:`SUM(C${rn}:${colL(1+n)}${rn})`,result:D.mto.reduce((t,m)=>t+(m&&m.v[k]!=null?m.v[k]:0),0)};tc.numFmt=u==='unit'?A0:A2;tc.font={bold:true};
+    row.eachCell({includeEmpty:true},c=>c.border=BOR)});
+  sheet('Sumur',[36,16,10,10,22,15,15,15,15,9,12,10,10,12,26],4,['Wellpad','Sumur','Tipe','Rig','Status','Surface '+D.ax,'Surface '+D.ay,'Target '+D.ax,'Target '+D.ay,'TVD (m)','Departure (m)','Azimuth (°)','Inklinasi (°)','Jarak terdekat (m)','Cek slot'],D.wells,[null,null,null,null,null,CO,CO,CO,CO,A2,A2,DEG,DEG,A2,null],{filter:true,xs:2});
+  sheet('Koordinat',[36,26,16,16,16,15,15],4,['Wellpad','Kelompok','Titik',D.ax,D.ay,'Lat WGS84','Lon WGS84'],D.coords,[null,null,null,CO,CO,'0.00000000','0.00000000'],{filter:true});
+  const wsP=wb.addWorksheet('Parameter');wsP.columns=[{width:40},{width:12},{width:10}];wsP.getCell('A1').value='Parameter';wsP.getCell('A1').font={bold:true,size:14,color:{argb:C}};wsP.getCell('A2').value='Ubah nilai kolom B; sheet MTO menghitung ulang otomatis.';wsP.getCell('A2').font={color:{argb:'FF566079'},size:10};
+  ['Parameter','Nilai','Satuan'].forEach((h,i)=>{const c=wsP.getRow(4).getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.border=BOR});
+  prm.forEach((r,i)=>{const row=wsP.getRow(5+i);r.forEach((v,ci)=>{const c=row.getCell(ci+1);c.value=v;c.border=BOR});row.getCell(2).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF7D6'}}});
+  let pr=6+prm.length;wsP.getCell(`A${pr}`).value='Area kerja rig (m)';wsP.getCell(`A${pr}`).font={bold:true};pr++;
+  ['Rig','Depan','Belakang','Kiri','Kanan','Tambahan depan — dalam','Tambahan depan — lebar'].forEach((h,i)=>{const c=wsP.getRow(pr).getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.border=BOR;c.alignment={wrapText:true}});
+  Object.keys(RIGS).forEach((k,i)=>{const r=S.rigs[k];[RIGS[k],r.f,r.b,r.l,r.r,r.dd,r.dw].forEach((v,ci)=>{const c=wsP.getRow(pr+1+i).getCell(ci+1);c.value=v;c.border=BOR})});
+  ['D','E','F','G'].forEach(cl=>wsP.getColumn(cl).width=12);
+  return new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 async function saveFile(name,data){const DL=await dlP;
   if(DL){try{await DL.save({filename:name,data});toast('Tersimpan: '+name)}catch(e){const c=e&&e.code;if(c==='declined')return;if(c==='host_unavailable')toast('Aplikasi ini belum bisa menyimpan file — buka di browser/komputer');else toast('Gagal menyimpan ('+(c||'error')+')')}return}
   if(DL===null){if(typeof data==='string')showText(name,data);else toast('Unduhan tidak tersedia di tampilan ini');return}
@@ -1476,13 +1578,14 @@ $('#mcopy').onclick=()=>copyText($('#mtext').value,mName);
 $('#msave').onclick=()=>saveFile(`${slug()}-${mName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'teks'}.txt`,$('#mtext').value);
 $('#hasil').addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
   if(x==='csv')saveFile(slug()+'.csv',csv());
+  else if(x==='xlsx'){toast('Menyiapkan Excel…');try{saveFile(slug()+'.xlsx',await xlsxBlob())}catch(err){toast('Gagal membuat Excel ('+errName(err)+')')}}
   else if(x==='json')saveFile(slug()+'.json',JSON.stringify(S,null,1));
   else if(x==='open')$('#fileIn').click();
   else if(x==='kmz')$('#kmzIn').click();
   else if(x==='tsv')copyText(tsv(),'Tabel koordinat');
   else if(x==='kml')showText('KML',kml());
   else if(x==='dxf')showText('DXF',dxf());
-  else if(x==='zip'){if(!window.JSZip){toast('Pustaka ZIP gagal dimuat');return}const z=new JSZip(),n=slug();z.file(n+'.kml',kml());z.file(n+'.dxf',dxf());z.file(n+'.csv',csv());z.file(n+'.json',JSON.stringify(S,null,1));saveFile(n+'.zip',await z.generateAsync({type:'blob'}))}});
+  else if(x==='zip'){if(!window.JSZip){toast('Pustaka ZIP gagal dimuat');return}const z=new JSZip(),n=slug();try{z.file(n+'.xlsx',await xlsxBlob())}catch(_){}z.file(n+'.kml',kml());z.file(n+'.dxf',dxf());z.file(n+'.csv',csv());z.file(n+'.json',JSON.stringify(S,null,1));saveFile(n+'.zip',await z.generateAsync({type:'blob'}))}});
 onFile('#fileIn',f=>openAny(f));
 async function openAny(f,hint){const n=f.name||'file';
   if(hint==='kml'||/\.km[lz]$/i.test(n)){try{const K=await parseKML(f);if(!K.items.length){toast('Tidak ada titik/poligon/garis di '+n);return}openImport(K)}catch(e){toast(n+' tidak bisa dibaca sebagai KMZ/KML ('+errName(e)+')')}return}
@@ -1507,6 +1610,15 @@ let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add(
 /* ---------- start ---------- */
 S=restore()||sample();
 let bk='sat';try{bk=localStorage.getItem(KEY+'-base')||'sat'}catch(_){}$('#basemap').value=bk;setBase(bk);
+(()=>{let folds=[];try{folds=JSON.parse(localStorage.getItem(KEY+'-fold')||'[]')}catch(_){}
+  const save=()=>{try{localStorage.setItem(KEY+'-fold',JSON.stringify($$('.blk.fold').map(x=>x.id)))}catch(_){}},upd=()=>{$('#foldAll').textContent=$$('.blk:not(.fold)').length?'Lipat semua':'Buka semua'};
+  const set=(sec,f)=>{sec.classList.toggle('fold',f);$('.sh',sec).setAttribute('aria-expanded',String(!f))};
+  for(const sec of $$('.blk')){const h=$('h2',sec),body=document.createElement('div');body.className='sb';body.id='b-'+sec.id;while(h.nextSibling)body.appendChild(h.nextSibling);sec.appendChild(body);
+    const b=document.createElement('button');b.type='button';b.className='sh';b.setAttribute('aria-controls',body.id);while(h.firstChild)b.appendChild(h.firstChild);
+    b.insertAdjacentHTML('beforeend','<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>');h.appendChild(b);
+    set(sec,folds.includes(sec.id));b.onclick=()=>{set(sec,!sec.classList.contains('fold'));save();upd()}}
+  $('#foldAll').onclick=()=>{const f=$$('.blk:not(.fold)').length>0;$$('.blk').forEach(x=>set(x,f));save();upd()};
+  $$('.tabs a').forEach(a=>a.addEventListener('click',()=>{const sec=$(a.getAttribute('href'));if(sec&&sec.classList.contains('fold')){set(sec,false);save();upd()}}));upd()})();
 renderAll();fit();
 $('#ver').textContent='Versi '+VER;if(/github\.io$/.test(location.hostname)){$('#upd').hidden=false;$('#upd').onclick=()=>location.replace(location.pathname+'?v='+Date.now())}
 dlP.then(DL=>{if(DL===null){$$('[data-x=zip],[data-x=json]').forEach(b=>b.hidden=true);$('#msave').hidden=true;$('#dlHint').textContent='Unduhan file tidak tersedia di tampilan ini — gunakan Teks KML/DXF lalu Salin.'}});

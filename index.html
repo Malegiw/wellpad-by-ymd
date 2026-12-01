@@ -798,6 +798,8 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
 .irow b{font-weight:600;font-size:14px;overflow-wrap:anywhere}.irow small{display:block;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);opacity:0;z-index:3000;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px)}
 #toast.on{opacity:1;transform:translateX(-50%)}
+.vh{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none}
+.vtag{font:500 12px Inter,sans-serif;opacity:.75;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:2px 7px;margin-left:2px}
 #libfail{padding:14px max(3vw,14px);background:var(--acc);color:#fff}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:600px){.strip{gap:8px 10px}.brand{font-size:18px}.hbtn{padding:0 9px;font-size:13px}
@@ -807,7 +809,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
 </head>
 <body data-mode="new">
 <header class="strip">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span></div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.2</span></div>
   <div class="htools"><button class="hbtn" id="undo" disabled aria-label="Urungkan" title="Urungkan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hbtn" id="kmzBtn">Impor KMZ</button><button class="hbtn" id="smp">Contoh</button><button class="hbtn" id="rst">Baru</button></div>
   <input class="pname" id="pname" aria-label="Nama proyek" placeholder="Nama proyek" maxlength="80">
 </header>
@@ -878,7 +880,7 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
         <span class="lab">Masukkan ke</span>
         <div class="seg fullseg" id="wDest" role="group" aria-label="Tujuan impor"><button data-v="auto">Kelompokkan jadi wellpad</button><button data-v="active">Wellpad aktif</button></div>
         <p class="hint" style="margin-top:6px">Pengelompokan: per kolom Existing Well bila ada, selain itu sumur berjarak ≤ 30 m jadi satu wellpad.</p>
-        <div class="fileline"><button class="btn" id="xlsBtn">Pilih file Excel / CSV</button><input type="file" id="xlsIn" hidden></div>
+        <div class="fileline"><button class="btn" id="xlsBtn">Pilih file Excel / CSV</button><input type="file" id="xlsIn" class="vh" tabindex="-1" aria-hidden="true"></div>
         <textarea id="pasteW" aria-label="Tempel daftar sumur" style="margin-top:10px" placeholder="…atau tempel tabel dari Excel di sini"></textarea>
         <div class="btnrow"><button class="btn pri" id="pasteWBtn">Masukkan dari tempel</button></div>
       </details>
@@ -943,9 +945,10 @@ path.lf-refp{stroke:var(--refc);stroke-width:2;fill:var(--card);fill-opacity:1}
         <button class="btn" data-x="dxf">Teks DXF</button>
       </div>
       <p class="hint" id="dlHint">Paket ZIP berisi KML (Google Earth), DXF (AutoCAD, koordinat UTM), CSV, dan file proyek — semua wellpad. “Buka proyek” juga menerima file .kmz/.kml dan .xlsx/.csv.</p>
+      <details class="det"><summary>Buka dari teks (jika file tidak bisa dipilih)</summary><p class="hint">Buka file .json di app Files → pilih semua teks → Salin, lalu tempel di sini.</p><textarea id="txtIn" aria-label="Tempel isi file proyek"></textarea><div class="btnrow"><button class="btn pri" id="txtOpen">Buka</button></div></details>
       <div class="btnrow" style="align-items:center"><span class="hint" id="ver" style="margin:0"></span><button class="btn" id="upd" hidden>Perbarui app</button></div>
-      <input type="file" id="fileIn" hidden>
-      <input type="file" id="kmzIn" hidden>
+      <input type="file" id="fileIn" class="vh" tabindex="-1" aria-hidden="true">
+      <input type="file" id="kmzIn" class="vh" tabindex="-1" aria-hidden="true">
     </section>
 
     <section class="blk" id="overlay">
@@ -992,7 +995,7 @@ if(!window.L||!window.proj4||!window.polygonClipping){document.getElementById('l
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NF={};const nf=(v,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v);
-const VER='2.1 · 1 Des 2026',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const VER='2.2 · 1 Des 2026',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const RIGS={'550':'550 HP','750':'750 HP','WO':'Workover'};
 const RIGF=['f','b','l','r','dd','dw'];
 const RIGDEF={'550':{f:40,b:35,l:41.5,r:29,dd:5,dw:48},'750':{f:45,b:40,l:45,r:32,dd:0,dw:0},'WO':{f:20,b:15,l:12.5,r:12.5,dd:0,dw:0}};
@@ -1001,6 +1004,9 @@ const STAT={new:'Baru (bor)',exist:'Eksisting',wo:'Eksisting – kerja ulang'};
 const uid=()=>Math.random().toString(36).slice(2,10);
 const num=v=>{const n=parseNum(v);return Number.isFinite(n)?n:0};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const readAs=(f,kind)=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error||new Error('read'));if(kind==='text')r.readAsText(f);else r.readAsArrayBuffer(f)});
+const errName=e=>(e&&(e.name||e.message))||'error';
+const onFile=(id,fn)=>$(id).addEventListener('change',async e=>{const inp=e.target,f=inp.files&&inp.files[0];if(!f)return;toast(`Membaca ${f.name} (${Math.max(1,Math.round(f.size/1024))} KB)…`);try{await fn(f)}finally{setTimeout(()=>{try{inp.value=''}catch(_){}},300)}});
 const blankPad=(o={})=>({id:uid(),name:o.name||'Wellpad 1',mode:o.mode==='existing'?'existing':'new',shape:'rect',existing:[],wells:[],az:'',flip:false,clear:0,ext:{f:0,b:0,l:0,r:0}});
 const blank=()=>{const p=blankPad();return {v:2,sample:false,name:'Proyek baru',crs:{sys:'WGS84',type:'UTM',zone:47,south:false},towgs:[-24,-15,5,0,0,0,0],spacing:10,rigs:clone(RIGDEF),pads:[p],active:p.id,refs:[],showRefs:true}};
 let S,hist=[],RA={},R=null,pick=null,base=null,ovLayer=null,ovURL=null,wDest='auto',impK=null,impMode='replace';
@@ -1367,15 +1373,14 @@ function applyWells(res,src){if(res.err){toast(res.err);return}if(!res.list.leng
 $('#pasteWBtn').onclick=()=>{const rows=$('#pasteW').value.split(/\n/).map(splitLine).filter(Boolean);applyWells(rowsToWells(rows),'tempel');$('#pasteW').value=''};
 let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const s=document.createElement('script');s.src=XLSX_URL;s.onload=()=>window.XLSX?res(window.XLSX):rej(new Error('x'));s.onerror=()=>{xlsxP=null;rej(new Error('x'))};document.head.append(s)}));
 $('#xlsBtn').onclick=()=>$('#xlsIn').click();
-$('#xlsIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array'});const ws=wb.Sheets[wb.SheetNames[0]];
-  const rows=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});applyWells(rowsToWells(rows),f.name)}catch(err){toast('Gagal membaca file — pastikan format .xlsx/.csv')}};
+onFile('#xlsIn',f=>openAny(f,'xls'));
 
 /* ---------- import: KMZ / KML ---------- */
 const kt=(el,tag)=>{const c=[...el.children].find(n=>n.localName===tag);return c?c.textContent.trim():''};
 const coordsOf=el=>el.textContent.trim().split(/\s+/).map(t=>t.split(',').map(Number)).filter(a=>a.length>=2&&Number.isFinite(a[0])&&Number.isFinite(a[1])).map(a=>[a[0],a[1]]);
-async function parseKML(file){let text;const head=new Uint8Array(await file.slice(0,2).arrayBuffer());
-  if(head[0]===0x50&&head[1]===0x4b){if(!window.JSZip)throw new Error('ZIP');const z=await JSZip.loadAsync(file);const k=Object.values(z.files).filter(f=>!f.dir&&/\.kml$/i.test(f.name)).sort((a,b)=>(/doc\.kml$/i.test(b.name))-(/doc\.kml$/i.test(a.name)))[0];if(!k)throw new Error('KML');text=await k.async('string')}
-  else text=await file.text();
+async function parseKML(file){let text;const buf=await readAs(file,'buf'),head=new Uint8Array(buf,0,Math.min(2,buf.byteLength));
+  if(head[0]===0x50&&head[1]===0x4b){if(!window.JSZip)throw new Error('ZIP');const z=await JSZip.loadAsync(buf);const k=Object.values(z.files).filter(f=>!f.dir&&/\.kml$/i.test(f.name)).sort((a,b)=>(/doc\.kml$/i.test(b.name))-(/doc\.kml$/i.test(a.name)))[0];if(!k)throw new Error('KML');text=await k.async('string')}
+  else text=new TextDecoder('utf-8').decode(buf);
   const doc=new DOMParser().parseFromString(text,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw new Error('XML');
   const items=[],ovs=[];const tags=(el,t)=>[...el.getElementsByTagNameNS('*',t)];
   const walk=(el,path,hid)=>{for(const ch of el.children){const t=ch.localName;
@@ -1421,7 +1426,7 @@ $('#igo').onclick=()=>{const K=impK;if(!K)return;const roles={};$$('#ilist selec
     S.active=(pads[0]||S.pads[0]).id},{lists:true});
   $('#imp').hidden=true;impK=null;toast(`Impor selesai: ${S.pads.length} wellpad, ${S.refs.length} referensi`);fit(true)};
 $('#kmzBtn').onclick=()=>$('#kmzIn').click();
-$('#kmzIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const K=await parseKML(f);if(!K.items.length){toast('Tidak ada titik/poligon/garis di file ini');return}openImport(K)}catch(err){toast('File KMZ/KML tidak bisa dibaca')}};
+onFile('#kmzIn',f=>openAny(f,'kml'));
 
 /* ---------- export ---------- */
 const slug=()=>(S.name||'wellpad').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'wellpad';
@@ -1478,13 +1483,16 @@ $('#hasil').addEventListener('click',async e=>{const x=e.target.closest('[data-x
   else if(x==='kml')showText('KML',kml());
   else if(x==='dxf')showText('DXF',dxf());
   else if(x==='zip'){if(!window.JSZip){toast('Pustaka ZIP gagal dimuat');return}const z=new JSZip(),n=slug();z.file(n+'.kml',kml());z.file(n+'.dxf',dxf());z.file(n+'.csv',csv());z.file(n+'.json',JSON.stringify(S,null,1));saveFile(n+'.zip',await z.generateAsync({type:'blob'}))}});
-$('#fileIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;openAny(f)};
-async function openAny(f){const n=f.name||'file';
-  if(/\.km[lz]$/i.test(n)){try{const K=await parseKML(f);if(!K.items.length){toast('Tidak ada titik/poligon/garis di '+n);return}openImport(K)}catch(_){toast(n+' tidak bisa dibaca sebagai KMZ/KML')}return}
-  if(/\.(xlsx|xls|csv)$/i.test(n)){try{const X=await loadXLSX();const wb=X.read(await f.arrayBuffer(),{type:'array'});applyWells(rowsToWells(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})),n)}catch(_){toast('Gagal membaca '+n)}return}
-  let o;try{o=JSON.parse(String(await f.text()).replace(/^\uFEFF/,''))}catch(_){toast(n+' bukan file JSON yang valid');return}
+onFile('#fileIn',f=>openAny(f));
+async function openAny(f,hint){const n=f.name||'file';
+  if(hint==='kml'||/\.km[lz]$/i.test(n)){try{const K=await parseKML(f);if(!K.items.length){toast('Tidak ada titik/poligon/garis di '+n);return}openImport(K)}catch(e){toast(n+' tidak bisa dibaca sebagai KMZ/KML ('+errName(e)+')')}return}
+  if(hint==='xls'||/\.(xlsx|xls|csv)$/i.test(n)){let X;try{X=await loadXLSX()}catch(e){toast('Pustaka Excel gagal dimuat — cek koneksi internet');return}try{const wb=X.read(new Uint8Array(await readAs(f,'buf')),{type:'array'});applyWells(rowsToWells(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})),n)}catch(e){toast('Gagal membaca '+n+' ('+errName(e)+')')}return}
+  let txt;try{txt=String(await readAs(f,'text'))}catch(e){toast(n+' gagal dibaca dari perangkat ('+errName(e)+')');return}
+  openText(txt,n)}
+function openText(txt,n){let o;try{o=JSON.parse(String(txt).trim().replace(/^\uFEFF/,''))}catch(e){toast(n+' bukan file JSON yang valid ('+errName(e)+')');return}
   if(!o||!(Array.isArray(o.pads)||Array.isArray(o.wells))){toast(n+' bukan file proyek Wellpad by YMD');return}
   commit(()=>S=normalize(o),{lists:true,keepSample:true});fit(true);toast(`Proyek dibuka: ${S.name} (${S.pads.length} wellpad)`)}
+$('#txtOpen').onclick=()=>{const t=$('#txtIn').value;if(!t.trim()){toast('Tempel isi file proyek dulu');return}openText(t,'Teks');$('#txtIn').value=''};
 
 /* ---------- overlay ---------- */
 $('#ovApply').onclick=()=>{const f=$('#ovFile').files[0],a=parsePair($('#ovX1').value,$('#ovY1').value),b=parsePair($('#ovX2').value,$('#ovY2').value);

@@ -25,6 +25,7 @@ Web app untuk merencanakan tapak **wellpad baru** dan **perluasan wellpad eksist
 - **Ekspor Excel (.xlsx) rapi**: sheet Ringkasan, MTO (dengan rumus yang mengacu ke sheet Parameter), Sumur, Koordinat, dan Parameter.
 - **Ekspor lain**: paket ZIP berisi Excel, KML, DXF (AutoCAD, koordinat UTM), CSV, dan file proyek `.json`.
 - Setiap bagian dan kartu sumur bisa dilipat.
+- **DEM / kontur tanah**: impor GeoTIFF (DEMNAS, LiDAR DTM, atau DEM lain; WGS84 geografis/UTM, ID74/DGN95 UTM). Hasilnya kontur dan warna elevasi di peta, elevasi tanah per wellpad, elevasi rencana (rata-rata/tertinggi + x, atau manual), serta volume timbunan dan galian (dihitung dari tanah setelah dikupas sampai dasar perkerasan). Hanya area sekitar proyek yang disimpan. DEMNAS/DEM global untuk screening, bukan BOQ.
 - Urungkan (undo), simpan otomatis di browser, buka/simpan proyek.
 
 ## Parameter rig
@@ -45,4 +46,4 @@ Jarak dibaca pada gambar layout dengan akses jalan di bawah. Lebar tambahan depa
 
 ## Teknologi
 
-Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1, SheetJS 0.18.5 (impor Excel), dan ExcelJS 4.4.0 (ekspor Excel); dua pustaka terakhir dimuat saat dibutuhkan.
+Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1, SheetJS 0.18.5 (impor Excel), ExcelJS 4.4.0 (ekspor Excel), dan geotiff.js 2.1.3 (impor DEM); tiga pustaka terakhir dimuat saat dibutuhkan.

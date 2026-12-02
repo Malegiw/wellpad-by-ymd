@@ -47,3 +47,9 @@ Jarak dibaca pada gambar layout dengan akses jalan di bawah. Lebar tambahan depa
 ## Teknologi
 
 Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 1.9.4, proj4js 2.12.1, polygon-clipping 0.15.7, JSZip 3.10.1, SheetJS 0.18.5 (impor Excel), ExcelJS 4.4.0 (ekspor Excel), dan geotiff.js 2.1.3 (impor DEM); tiga pustaka terakhir dimuat saat dibutuhkan.
+
+## v2.6 — trafo pad, batas BMN (Ler/Li), radius rig
+- **Trafo (XMER) pad** per wellpad: trafo eksisting (koordinat titik tengah, tempel, peta, atau KMZ) dan trafo baru. Setiap producer baru otomatis diusulkan satu trafo baru (default 12 × 5 m, jarak 1 m) yang bisa ditetapkan lalu digeser; trafo baru ikut luas tapak (opsional). Cek trafo eksisting bertumpuk area rig dan radius trafo–wellhead (default 14 m).
+- **Batas lahan BMN**: poligon dari tempel tabel X,Y atau KMZ. Area tapak baru/perluasan di dalam BMN = **Ler**, di luar BMN = **Li** (perlu pembebasan) — tampil di peta, ringkasan, MTO, Excel, KML, DXF.
+- **Radius rig** (default 50 / 100 m) dari sumur bor baru dan **objek sekitar** (rumah warga, makam, fasum): peringatan bila masuk radius.
+- **CTI & utilitas**: MTO dress-up tapak eksisting (CTI), jalan akses (panjang × lebar), flowline/WI line, kabel U/G, power line, tiang.

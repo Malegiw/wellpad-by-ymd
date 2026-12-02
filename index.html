@@ -858,7 +858,7 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
 </head>
 <body data-mode="new">
 <header class="strip">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.7.1</span></div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.8</span></div>
   <div class="htools"><button class="hbtn" id="undo" disabled aria-label="Urungkan" title="Urungkan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hbtn" id="projBtn" aria-haspopup="dialog" title="Daftar proyek: buka, buat baru, hapus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Proyek</button><button class="hbtn" id="kmzBtn">Impor KMZ</button></div>
   <input class="pname" id="pname" aria-label="Nama proyek" placeholder="Nama proyek" maxlength="80">
 </header>
@@ -925,8 +925,10 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
       <p class="hint">Surface = wellhead di tapak. Subsurface = target/BHL. Sumur lama di tapak yang sama (mis. di samping sumur infill) dimasukkan sebagai status <b>Eksisting</b>: tidak dihitung area rig, tetapi ikut dicek aturan slot dan radius trafo. “Baru” dan “kerja ulang” dihitung. Ketuk panah untuk melipat kartu sumur.</p>
       <div id="wells"></div>
       <div class="btnrow"><button class="btn pri" data-a="addWell">+ Sumur</button><button class="btn" data-a="pickWell">Tambah dari peta</button></div>
-      <details class="det" id="impW"><summary>Impor daftar sumur (Excel / CSV / tempel)</summary>
-        <p class="hint">Header dikenali otomatis: Name/Well, Easting/Northing (surface), kolom Sub Surface/Target, Type, Rig, Status, TVD, Zone, Existing Well. Tanpa header: Nama · Tipe · Rig · Status · Surface X · Surface Y · Target X · Target Y · TVD.</p>
+      <details class="det" id="impW"><summary>Impor Excel (template proyek / daftar sumur) / CSV / tempel</summary>
+        <p class="hint"><b>Template proyek</b> (sheet Proyek, Wellpad, Sumur, Tapak eksisting, Trafo, Batas BMN, Objek sekitar) dibaca lengkap dan jadi proyek baru — unduh templatenya di bawah. File Excel hasil “Unduh Excel” dari app ini juga bisa diedit lalu diimpor lagi.</p>
+        <div class="btnrow" style="margin:0 0 10px"><button class="btn" id="tplBtn">Unduh template Excel</button></div>
+        <p class="hint"><b>Daftar sumur satu sheet</b> — header dikenali otomatis: Name/Well, Easting/Northing (surface), kolom Sub Surface/Target, Type, Rig, Status, TVD, Zone, Existing Well. Tanpa header: Nama · Tipe · Rig · Status · Surface X · Surface Y · Target X · Target Y · TVD.</p>
         <span class="lab">Masukkan ke</span>
         <div class="seg fullseg" id="wDest" role="group" aria-label="Tujuan impor"><button data-v="auto">Kelompokkan jadi wellpad</button><button data-v="active">Wellpad aktif</button></div>
         <p class="hint" style="margin-top:6px">Pengelompokan: per kolom Existing Well bila ada, selain itu sumur berjarak ≤ 30 m jadi satu wellpad.</p>
@@ -1077,7 +1079,7 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
         <button class="btn" data-x="kml">Teks KML</button>
         <button class="btn" data-x="dxf">Teks DXF</button>
       </div>
-      <p class="hint" id="dlHint">Excel berisi sheet Ringkasan, MTO (dengan rumus), Sumur, Koordinat, Trafo, Batas BMN, Objek sekitar (bila ada), dan Parameter. Paket ZIP berisi Excel, KML (Google Earth), DXF (AutoCAD, koordinat UTM), CSV, dan file proyek — semua wellpad. “Buka proyek” juga menerima file .kmz/.kml dan .xlsx/.csv.</p>
+      <p class="hint" id="dlHint">Excel berisi sheet Ringkasan, MTO (dengan rumus), Sumur, Koordinat, Trafo, Batas BMN, Objek sekitar, Proyek, Wellpad, Tapak eksisting, dan Parameter — bisa diedit lalu diimpor lagi. Paket ZIP berisi Excel, KML (Google Earth), DXF (AutoCAD, koordinat UTM), CSV, dan file proyek — semua wellpad. “Buka proyek” juga menerima file .kmz/.kml dan .xlsx/.csv.</p>
       <details class="det"><summary>Buka dari teks (jika file tidak bisa dipilih)</summary><p class="hint">Buka file .json di app Files → pilih semua teks → Salin, lalu tempel di sini.</p><textarea id="txtIn" aria-label="Tempel isi file proyek"></textarea><div class="btnrow"><button class="btn pri" id="txtOpen">Buka</button></div></details>
       <div class="btnrow" style="align-items:center"><span class="hint" id="ver" style="margin:0"></span><button class="btn" id="upd" hidden>Perbarui app</button></div>
       <input type="file" id="fileIn" class="vh" tabindex="-1" aria-hidden="true">
@@ -1125,7 +1127,7 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
 <div class="modal" id="projm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="ptitle">
   <div class="mh"><b id="ptitle">Proyek saya</b><button class="btn" id="pclose">Tutup</button></div>
   <p class="hint" style="margin:0">Setiap proyek tersimpan otomatis di browser perangkat ini. Ketuk nama proyek untuk membukanya. Untuk pindah ke iPad/PC lain, pakai “Simpan proyek” (file .json) lalu “Buka file” di perangkat tujuan.</p>
-  <div class="btnrow" style="margin:0"><button class="btn pri" id="pNew">+ Proyek baru</button><button class="btn" id="pOpen">Buka file (JSON / KMZ / Excel)</button><button class="btn" id="pSample">Lihat contoh</button></div>
+  <div class="btnrow" style="margin:0"><button class="btn pri" id="pNew">+ Proyek baru</button><button class="btn" id="pOpen">Buka file (JSON / KMZ / Excel)</button><button class="btn" id="pSample">Lihat contoh</button><button class="btn" id="pTpl">Unduh template Excel</button></div>
   <div id="plist"></div>
 </div></div>
 <div id="toast" role="status"></div>
@@ -1140,7 +1142,7 @@ if(!window.L||!window.proj4||!window.polygonClipping){document.getElementById('l
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NF={};const nf=(v,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v);
-const VER='2.7.1 · 2 Des 2026',GEOTIFF_URL='https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const VER='2.8 · 2 Des 2026',GEOTIFF_URL='https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const RIGS={'550':'550 HP','750':'750 HP','WO':'Workover'};
 const RIGF=['f','b','l','r','dd','dw'];
 const RIGDEF={'550':{f:40,b:35,l:41.5,r:29,dd:5,dw:48},'750':{f:45,b:40,l:45,r:32,dd:0,dw:0},'WO':{f:20,b:15,l:12.5,r:12.5,dd:0,dw:0}};
@@ -1618,7 +1620,7 @@ function renderProj(){const a=libGet(),fm=t=>t?new Date(t).toLocaleString('id-ID
 function openProjM(){confirmId=null;renderProj();$('#projm').hidden=false}
 function closeProj(){$('#projm').hidden=true;confirmId=null}
 $('#projBtn').onclick=openProjM;$('#pclose').onclick=closeProj;$('#projm').addEventListener('click',e=>{if(e.target.id==='projm')closeProj()});
-$('#pNew').onclick=newProj;$('#pSample').onclick=showSample;$('#pOpen').onclick=()=>{closeProj();$('#fileIn').click()};
+$('#pNew').onclick=newProj;$('#pTpl').onclick=()=>{closeProj();dlTemplate()};$('#pSample').onclick=showSample;$('#pOpen').onclick=()=>{closeProj();$('#fileIn').click()};
 $('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.closest('.prow').dataset.id,k=b.dataset.p;
   if(k==='open')openProj(id);else if(k==='dup')dupProj(id);else if(k==='del'){confirmId=id;renderProj()}else if(k==='no'){confirmId=null;renderProj()}else if(k==='yes')delProj(id)});
 
@@ -1753,6 +1755,86 @@ function makePads(ws,D){const keyed={},rest=[],noS=ws.filter(w=>!w.s);for(const 
   const taken=S.pads.map(p=>p.name);return gs.map(({k,g})=>{const p=blankPad({name:uniqName(k==='Tanpa surface'?k:padName(g.map(w=>w.name),k),taken)});taken.push(p.name);
     p.mode=g.every(w=>w.status!=='new')?'existing':'new';const a=g.find(w=>w._az!=null);if(a)p.az=String(Math.round(a._az*100)/100);
     const tk=[];p.wells=g.map(w=>{const x=mkWell(w,tk);tk.push(x.name);return x});return p})}
+/* ---------- Excel project template (multi-sheet) ---------- */
+const nrm=t=>String(t??'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function tbl(rows,cols,need=2){rows=(rows||[]).map(r=>(r||[]).map(c=>c==null?'':String(c).trim()));
+  for(let h=0;h<Math.min(rows.length,12);h++){const hr=rows[h].map(c=>c.toLowerCase().replace(/\s+/g,' '));const idx={};let hit=0;
+    for(const [k,res] of Object.entries(cols)){const j=hr.findIndex((t,jj)=>t&&!Object.values(idx).includes(jj)&&res.some(re=>re.test(t)));if(j>=0){idx[k]=j;hit++}}
+    if(hit>=need)return rows.slice(h+1).filter(r=>r.some(c=>c!=='')).map(r=>Object.fromEntries(Object.entries(idx).map(([k,j])=>[k,r[j]??''])))}
+  return []}
+const XE=[/east|bujur|longitude|^x$|^x |\bx\b/],XN=[/north|lintang|latitude|^y$|^y |\by\b/],PADC=[/^wellpad$|^well ?pad\b|^nama wellpad|^pad$|^tapak$/],ordNo=v=>{const m=String(v).match(/\d+/);return m?+m[0]:0};
+function tplImport(wb,X,fname){
+  const sheet=(...keys)=>{const k=wb.SheetNames.find(n=>keys.some(x=>nrm(n).startsWith(x)));return k?X.utils.sheet_to_json(wb.Sheets[k],{header:1,raw:true,defval:''}):null};
+  const shW=sheet('sumur');if(!shW)return false;
+  let nm='',crs=null,rad=null;const shP=sheet('proyek');
+  const crsTxt=t=>{const m=String(t).match(/(WGS ?84|ID ?74)\s*\/\s*(UTM zona (\d{1,2})\s*([NS])|Geografis)/i);if(m)crs={sys:/74/.test(m[1])?'ID74':'WGS84',type:m[3]?'UTM':'GEO',...(m[3]?{zone:+m[3],south:/s/i.test(m[4])}:{})}};
+  if(shP)for(const r of shP){const k=String(r[0]??'').toLowerCase(),v=String(r[1]??'').trim();if(!v)continue;
+    if(/nama/.test(k))nm=v.slice(0,80);else if(/datum/.test(k))(crs=crs||{}).sys=/74|indonesia/i.test(v)?'ID74':'WGS84';else if(/format/.test(k))(crs=crs||{}).type=/geo|lat|long|derajat/i.test(v)?'GEO':'UTM';
+    else if(/zona|zone/.test(k)){const m=v.match(/(\d{1,2})\s*([NSns])?/);if(m){(crs=crs||{}).zone=Math.min(60,Math.max(1,+m[1]));if(m[2])crs.south=/s/i.test(m[2])}}else if(/belahan|hemis/.test(k))(crs=crs||{}).south=/^s|selatan|south/i.test(v);else if(/radius/.test(k))rad=v.slice(0,60)}
+  else{const r0=sheet('ringkasan');if(r0&&r0[1])crsTxt(r0[1][0]);if(r0&&r0[0]){const m=String(r0[0][0]||'').match(/—\s*(.+)$/);if(m)nm=m[1].slice(0,80)}}
+  const reuse=isBlankProj()&&!S.sample,nb=freshProj(nm||String(fname).replace(/\.(xlsx|xls|csv)$/i,'').slice(0,80));if(reuse)nb.id=S.id;
+  if(crs)nb.crs={...nb.crs,...crs};if(rad)nb.rad=rad;
+  const keep=S;S=nb;let cnt={w:0,p:0,t:0,b:0,o:0,e:0};
+  try{const toL=(x,y)=>{if(String(x).trim()===''||String(y).trim()==='')return null;const p=parsePair(x,y);if(!p)return null;try{const q=fromC(p);return validLL(q)?q:null}catch(_){return null}};
+    const W=tbl(shW,{pad:PADC,tx:[/(target|sub ?-?surface|bhl).*(east|bujur|long|\bx\b)/],ty:[/(target|sub ?-?surface|bhl).*(north|lintang|lat|\by\b)/],sx:XE,sy:XN,name:[/^(nama )?sumur$|^well( name)?$|^name$|^nama$/],type:[/tipe|type|jenis/],rig:[/^rig/],status:[/status/],tvd:[/tvd/],ex:[/(existing|eksis).*(well|sumur|uwi)/]},3);
+    const ws=[];for(const r of W){const sl=toL(r.sx,r.sy);if(!sl)continue;const t=toL(r.tx??'',r.ty??''),type=/cti|inj/i.test(r.type||'')?'CTI':'PROD',st=String(r.status||'');
+      ws.push({name:String(r.name||'').slice(0,40),type,rig:rigOf(String(r.rig||''),type),status:st?(/ulang|work|wo\b/i.test(st)?'wo':/eks|exist|exg|lama/i.test(st)?'exist':'new'):(type==='CTI'?'wo':'new'),s:sl,t,tvd:String(r.tvd??'').trim()?num(r.tvd):'',_grp:String(r.pad||r.ex||'').trim().slice(0,60)||null})}
+    const pads=[],byName=new Map(),getPad=k=>{const key=String(k||'').trim();if(!key)return null;const f=byName.get(key.toLowerCase());if(f)return f;const p=blankPad({name:uniqName(key.slice(0,60),pads.map(x=>x.name))});pads.push(p);byName.set(key.toLowerCase(),p);return p};
+    const tk=new Map();for(const w of ws.filter(w=>w._grp)){const p=getPad(w._grp),t=tk.get(p)||[];const x=mkWell(w,t);t.push(x.name);tk.set(p,t);p.wells.push(x)}
+    S.pads=pads;const rest=ws.filter(w=>!w._grp);if(rest.length)for(const p of makePads(rest,30)){pads.push(p);byName.set(p.name.toLowerCase(),p)}
+    let T=tbl(sheet('tapakeksisting','tapak'),{pad:PADC,no:[/^no|titik|point|^#$/],x:XE,y:XN},3);
+    if(!T.length)T=tbl(sheet('koordinat'),{pad:PADC,grp:[/kelompok/],no:[/titik/],x:XE,y:XN},4).filter(r=>/tapak eksisting/i.test(r.grp));
+    const tg=new Map();for(const r of T){const ll=toL(r.x,r.y);if(!ll||!String(r.pad).trim())continue;const k=String(r.pad).trim();(tg.get(k)||tg.set(k,[]).get(k)).push({n:ordNo(r.no),ll})}
+    for(const [k,a] of tg){if(a.length<3)continue;const p=getPad(k);p.existing=a.sort((u,v)=>u.n-v.n).map(o=>o.ll);p.mode='existing';cnt.e++}
+    for(const p of pads)if(!p.existing.length)p.mode=p.wells.length&&p.wells.every(w=>w.status!=='new')?'existing':'new';
+    const PW=tbl(sheet('wellpad'),{pad:PADC,mode:[/jenis/],az:[/arah/],shape:[/bentuk/],clear:[/clearance/],rlen:[/jalan.*panjang|panjang jalan/],rw:[/jalan.*lebar|lebar jalan/],fl:[/flowline|wi line/],cable:[/kabel/],power:[/power/],pole:[/tiang/]},2);
+    const v=x=>String(x??'').trim()===''?'':Math.max(0,num(x));
+    for(const r of PW){const p=byName.get(String(r.pad||'').trim().toLowerCase());if(!p)continue;
+      if(String(r.mode||'').trim())p.mode=/perluasan|exist|eksis/i.test(r.mode)?'existing':'new';const a=parseNum(r.az);if(Number.isFinite(a))p.az=String(((a%360)+360)%360);
+      if(/gabung|union/i.test(r.shape||''))p.shape='union';if(String(r.clear??'').trim())p.clear=v(r.clear);
+      if(r.rlen!==undefined)p.road={len:v(r.rlen),w:String(r.rw??'').trim()?v(r.rw):8};p.ut={fl:v(r.fl),cable:v(r.cable),power:v(r.power),pole:v(r.pole)}}
+    for(const r of tbl(sheet('trafo'),{pad:PADC,name:[/^nama|^trafo|name/],status:[/status/],x:XE,y:XN,az:[/arah/],L:[/panjang/],W:[/lebar/]},3)){
+      if(/usulan/i.test(r.status||''))continue;const c=toL(r.x,r.y),p=byName.get(String(r.pad||'').trim().toLowerCase());if(!c||!p)continue;
+      p.xmer.push({id:uid(),name:uniqName(String(r.name||('TR-'+(p.xmer.length+1))).slice(0,40),p.xmer.map(x=>x.name)),status:/baru|new|rencana|prop/i.test(r.status||'')?'new':'exist',c,az:Number.isFinite(parseNum(r.az))?String(parseNum(r.az)):'',L:num(r.L)>0?num(r.L):'',W:num(r.W)>0?num(r.W):''});cnt.t++}
+    const bg=new Map();for(const r of tbl(sheet('batasbmn','bmn'),{name:[/poligon|^nama|^bmn/],no:[/^no|titik|point/],x:XE,y:XN},3)){const ll=toL(r.x,r.y);if(!ll)continue;const k=String(r.name||'BMN').trim();(bg.get(k)||bg.set(k,[]).get(k)).push({n:ordNo(r.no),ll})}
+    for(const [k,a] of bg)if(a.length>=3){nb.bmn.push({id:uid(),name:k.slice(0,80),ring:a.sort((u,v)=>u.n-v.n).map(o=>o.ll)});cnt.b++}
+    for(const r of tbl(sheet('objek'),{name:[/objek|^nama/],kind:[/jenis|kind/],x:XE,y:XN},3)){const p=toL(r.x,r.y);if(!p)continue;nb.objs.push({id:uid(),name:String(r.name||'Objek').slice(0,80),kind:kindOf(String(r.kind||'')+' '+String(r.name||'')),p,ll:null});cnt.o++}
+    nb.pads=pads.length?pads:[blankPad()];nb.active=nb.pads[0].id;cnt.p=pads.length;cnt.w=ws.length}
+  finally{S=keep}
+  if(!cnt.p&&!cnt.b&&!cnt.o){toast('Template terbaca, tetapi tidak ada baris dengan koordinat valid di sheet Sumur');return true}
+  nb.name=uniqName(nb.name,libGet().filter(x=>x.id!==nb.id).map(x=>x.name));enterProj(nb,null);persist();
+  toast(`Excel ${fname}: ${cnt.p} wellpad, ${cnt.w} sumur${cnt.e?`, ${cnt.e} tapak eksisting`:''}${cnt.t?`, ${cnt.t} trafo`:''}${cnt.b?`, ${cnt.b} batas BMN`:''}${cnt.o?`, ${cnt.o} objek`:''}`);return true}
+function tplRows(){const geo=isGeo(),f=v=>Number.isFinite(v)?(geo?Math.round(v*1e8)/1e8:Math.round(v*1000)/1000):'',xy=ll=>{const c=toC(ll);return [f(c[0]),f(c[1])]};
+  const RS={new:'Baru',exist:'Eksisting',wo:'Kerja ulang'},RG={'550':'550','750':'750','WO':'WO'};
+  return {proyek:[['Nama proyek',S.name],['Datum',S.crs.sys],['Format',S.crs.type==='GEO'?'Geografis':'UTM'],['Zona UTM',`${S.crs.zone}${S.crs.south?'S':'N'}`],['Radius rig (m)',S.rad]],
+    wellpad:S.pads.map(p=>[p.name,p.mode==='new'?'Baru':'Perluasan',p.az===''||!Number.isFinite(+p.az)?'':+p.az,p.shape==='union'?'Gabungan':'Persegi',p.clear,p.road?.len??'',p.road?.w??'',p.ut?.fl??'',p.ut?.cable??'',p.ut?.power??'',p.ut?.pole??'']),
+    sumur:S.pads.flatMap(p=>p.wells.map(w=>[p.name,w.name,w.type==='CTI'?'CTI':'Producer',RG[w.rig],RS[w.status],...(w.s?xy(w.s):['','']),...(w.t?xy(w.t):['','']),w.tvd])),
+    tapak:S.pads.flatMap(p=>p.existing.map((ll,i)=>[p.name,i+1,...xy(ll)])),
+    trafo:S.pads.flatMap(p=>(p.xmer||[]).map(t=>[p.name,t.name,t.status==='new'?'Baru':'Eksisting',...xy(t.c),t.az,t.L,t.W])),
+    bmn:S.bmn.flatMap(b=>b.ring.map((ll,i)=>[b.name,i+1,...xy(ll)])),
+    objek:S.objs.filter(o=>o.p).map(o=>[o.name,o.kind,...xy(o.p)])}}
+const TPLH=()=>{const [ax,ay]=axes();return {proyek:['Parameter','Nilai'],wellpad:['Wellpad','Jenis tapak (Baru / Perluasan)','Arah akses (°, kosong = otomatis)','Bentuk tapak (Persegi / Gabungan)','Clearance (m)','Jalan akses panjang (m)','Jalan akses lebar (m)','Flowline / WI line (m)','Kabel U/G (m)','Power line (m)','Tiang listrik (pc)'],
+  sumur:['Wellpad','Nama sumur','Tipe (Producer / CTI)','Rig (550 / 750 / WO)','Status (Baru / Eksisting / Kerja ulang)','Surface '+ax,'Surface '+ay,'Target '+ax,'Target '+ay,'TVD (m)'],
+  tapak:['Wellpad','No','Titik '+ax,'Titik '+ay],trafo:['Wellpad','Nama trafo','Status (Eksisting / Baru)','Titik tengah '+ax,'Titik tengah '+ay,'Arah sumbu panjang (°)','Panjang (m)','Lebar (m)'],
+  bmn:['Poligon','No','Titik '+ax,'Titik '+ay],objek:['Nama objek','Jenis (rumah / makam / fasum / lain)',ax,ay]}};
+const TPLN=[['proyek','Proyek'],['wellpad','Wellpad'],['sumur','Sumur'],['tapak','Tapak eksisting'],['trafo','Trafo'],['bmn','Batas BMN'],['objek','Objek sekitar']];
+const TPLHELP=['Template proyek Wellpad by YMD','','Isi sheet yang diperlukan saja; sheet kosong boleh dibiarkan. Baris contoh boleh ditimpa atau dihapus.','Koordinat memakai sistem di sheet Proyek (Datum WGS84/ID74, Format UTM/Geografis, Zona mis. 47N). Geografis: X = longitude, Y = latitude (derajat desimal).','',
+  'Proyek — nama proyek, datum, format, zona UTM, radius rig (mis. 50, 100).','Wellpad — satu baris per wellpad: jenis tapak, arah akses, bentuk tapak, clearance, jalan akses & utilitas (opsional).','Sumur — satu baris per sumur. Kolom Wellpad mengelompokkan sumur ke wellpad yang sama (sumur baru dan sumur eksisting di tapak yang sama pakai nama wellpad yang sama).','   Tipe: Producer / CTI · Rig: 550 / 750 / WO · Status: Baru / Eksisting / Kerja ulang. Target boleh kosong.',
+  'Tapak eksisting — titik sudut tapak eksisting berurutan mengelilingi tapak (No 1, 2, 3, …) per wellpad. Wellpad dengan tapak eksisting otomatis jadi “Perluasan”.','Trafo — trafo pad eksisting/baru per wellpad (titik tengah). Panjang/lebar kosong = default 12 × 5 m. Trafo baru yang tidak diisi diusulkan otomatis.','Batas BMN — titik batas lahan BMN berurutan per poligon. Area di dalam = Ler, di luar = Li.','Objek sekitar — rumah warga, makam, fasum untuk cek radius rig.','',
+  'Cara impor: app → Proyek → Buka file (atau bagian Sumur → Impor Excel) → pilih file ini. Hasilnya jadi proyek baru di daftar proyek.','File “Unduh Excel” dari app juga memakai sheet yang sama, jadi bisa diedit lalu diimpor lagi.'];
+async function tplBlob(rows){const H=TPLH();let E=null;try{E=await loadExcel()}catch(_){}
+  if(!E){const X2=await loadXLSX(),wb=X2.utils.book_new();X2.utils.book_append_sheet(wb,X2.utils.aoa_to_sheet(TPLHELP.map(t=>[t])),'Petunjuk');for(const [k,n] of TPLN)X2.utils.book_append_sheet(wb,X2.utils.aoa_to_sheet([H[k],...rows[k]]),n);return new Blob([X2.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+  const wb=new E.Workbook();wb.creator='Wellpad by YMD';const C='FF1240E0',Bd={style:'thin',color:{argb:'FFD3DAF0'}},BOR={top:Bd,left:Bd,bottom:Bd,right:Bd};
+  const hp=wb.addWorksheet('Petunjuk');hp.getColumn(1).width=120;TPLHELP.forEach((t,i)=>{const c=hp.getCell(i+1,1);c.value=t;c.alignment={wrapText:true};if(!i)c.font={bold:true,size:14,color:{argb:C}}});
+  const LISTS={wellpad:{B:'Baru,Perluasan',D:'Persegi,Gabungan'},sumur:{C:'Producer,CTI',D:'550,750,WO',E:'Baru,Eksisting,Kerja ulang'},trafo:{C:'Eksisting,Baru'},objek:{B:'rumah,makam,fasum,lain'},proyek:{}};
+  const WID={proyek:[22,30],wellpad:[30,16,16,16,12,14,14,14,12,12,12],sumur:[30,28,14,12,18,16,16,16,16,10],tapak:[30,8,16,16],trafo:[30,22,16,18,18,14,12,12],bmn:[34,8,16,16],objek:[32,22,16,16]};
+  for(const [k,n] of TPLN){const ws=wb.addWorksheet(n,{views:[{state:'frozen',ySplit:1}]});ws.columns=WID[k].map(w=>({width:w}));const hr=ws.getRow(1);
+    H[k].forEach((h,i)=>{const c=hr.getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.alignment={vertical:'middle',wrapText:true};c.border=BOR});hr.height=34;
+    rows[k].forEach((r,ri)=>r.forEach((v,ci)=>{const c=ws.getRow(2+ri).getCell(ci+1);c.value=v===''||v==null?null:v;c.border=BOR}));
+    if(k==='proyek'){ws.dataValidations.add('B3',{type:'list',allowBlank:true,formulae:['"WGS84,ID74"']});ws.dataValidations.add('B4',{type:'list',allowBlank:true,formulae:['"UTM,Geografis"']})}
+    for(const [col,vals] of Object.entries(LISTS[k]||{}))ws.dataValidations.add(`${col}2:${col}2000`,{type:'list',allowBlank:true,formulae:[`"${vals}"`]})}
+  return new Blob([await wb.xlsx.writeBuffer()],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+async function dlTemplate(){toast('Menyiapkan template…');const keep=S;try{S=sample();S.name='Contoh proyek (ganti)';const b=await tplBlob(tplRows());S=keep;saveFile('template-wellpad-ymd.xlsx',b)}catch(e){S=keep;toast('Gagal membuat template ('+errName(e)+')')}}
 function applyWells(res,src){if(res.err){toast(res.err);return}if(!res.list.length){toast('Tidak ada baris sumur yang valid');return}
   let zmsg='',n=0;
   commit(()=>{if(res.zone&&S.crs.type==='UTM'&&(res.zone.z!==S.crs.zone||res.zone.s!==S.crs.south)){S.crs.zone=res.zone.z;S.crs.south=res.zone.s;zmsg=` · zona diganti ke ${res.zone.z}${res.zone.s?'S':'N'}`}
@@ -1762,7 +1844,7 @@ function applyWells(res,src){if(res.err){toast(res.err);return}if(!res.list.leng
   toast(`${n} sumur dari ${src}${zmsg}`);fit(wDest!=='active')}
 $('#pasteWBtn').onclick=()=>{const rows=$('#pasteW').value.split(/\n/).map(splitLine).filter(Boolean);applyWells(rowsToWells(rows),'tempel');$('#pasteW').value=''};
 let xlsxP=null;const loadXLSX=()=>xlsxP||(xlsxP=new Promise((res,rej)=>{if(window.XLSX)return res(window.XLSX);const s=document.createElement('script');s.src=XLSX_URL;s.onload=()=>window.XLSX?res(window.XLSX):rej(new Error('x'));s.onerror=()=>{xlsxP=null;rej(new Error('x'))};document.head.append(s)}));
-$('#xlsBtn').onclick=()=>$('#xlsIn').click();
+$('#xlsBtn').onclick=()=>$('#xlsIn').click();$('#tplBtn').onclick=dlTemplate;
 onFile('#xlsIn',f=>openAny(f,'xls'));
 
 /* ---------- import: KMZ / KML ---------- */
@@ -1893,6 +1975,7 @@ async function xlsxBlob(){const D=xlData(),title=`Wellpad by YMD — ${S.name}`,
     if(D.xm.length)add('Trafo',[['Wellpad','Trafo','Status',D.ax,D.ay,'Arah (°)','Panjang (m)','Lebar (m)'],...D.xm],[34,16,16,16,16,10,10,10]);
     if(D.bm.length)add('Batas BMN',[['Poligon','Titik',D.ax,D.ay,'Luas poligon (m²)'],...D.bm],[30,8,16,16,16]);
     if(D.ob.length)add('Objek sekitar',[['Objek','Jenis',D.ax,D.ay,'Sumur bor terdekat','Jarak (m)'],...D.ob],[30,22,16,16,18,10]);
+    {const T=tplRows(),H=TPLH();add('Proyek',[H.proyek,...T.proyek],[22,30]);add('Wellpad',[H.wellpad,...T.wellpad],[30,16,16,16,12,14,14,14,12,12,12]);if(T.tapak.length)add('Tapak eksisting',[H.tapak,...T.tapak],[30,8,16,16])}
     add('Parameter',[['Parameter','Nilai','Satuan'],...prm],[36,10,8]);
     return new Blob([X.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
   const wb=new E.Workbook();wb.creator='Wellpad by YMD';wb.created=new Date();
@@ -1924,6 +2007,8 @@ async function xlsxBlob(){const D=xlData(),title=`Wellpad by YMD — ${S.name}`,
   if(D.xm.length)sheet('Trafo',[36,18,18,16,16,10,11,11],4,['Wellpad','Trafo','Status','Titik tengah '+D.ax,'Titik tengah '+D.ay,'Arah sumbu panjang (°)','Panjang (m)','Lebar (m)'],D.xm,[null,null,null,CO,CO,DEG,A2,A2],{filter:true});
   if(D.bm.length)sheet('Batas BMN',[30,8,16,16,16],4,['Poligon','Titik',D.ax,D.ay,'Luas poligon (m²)'],D.bm,[null,null,CO,CO,A2]);
   if(D.ob.length)sheet('Objek sekitar',[30,24,16,16,18,11],4,['Objek','Jenis',D.ax,D.ay,'Sumur bor terdekat','Jarak (m)'],D.ob,[null,null,CO,CO,null,A2],{filter:true});
+  {const T=tplRows(),H=TPLH(),tp=(n,h,rows,w)=>{const ws=wb.addWorksheet(n,{views:[{state:'frozen',ySplit:1}]});ws.columns=w.map(x=>({width:x}));h.forEach((t,i)=>{const c=ws.getRow(1).getCell(i+1);c.value=t;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.alignment={wrapText:true,vertical:'middle'};c.border=BOR});ws.getRow(1).height=34;rows.forEach((r,ri)=>r.forEach((v,ci)=>{const c=ws.getRow(2+ri).getCell(ci+1);c.value=v===''||v==null?null:v;c.border=BOR}))};
+    tp('Proyek',H.proyek,T.proyek,[22,30]);tp('Wellpad',H.wellpad,T.wellpad,[30,16,16,16,12,14,14,14,12,12,12]);if(T.tapak.length)tp('Tapak eksisting',H.tapak,T.tapak,[30,8,16,16])}
   const wsP=wb.addWorksheet('Parameter');wsP.columns=[{width:40},{width:12},{width:10}];wsP.getCell('A1').value='Parameter';wsP.getCell('A1').font={bold:true,size:14,color:{argb:C}};wsP.getCell('A2').value='Ubah nilai kolom B; sheet MTO menghitung ulang otomatis.';wsP.getCell('A2').font={color:{argb:'FF566079'},size:10};
   ['Parameter','Nilai','Satuan'].forEach((h,i)=>{const c=wsP.getRow(4).getCell(i+1);c.value=h;c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:C}};c.border=BOR});
   prm.forEach((r,i)=>{const row=wsP.getRow(5+i);r.forEach((v,ci)=>{const c=row.getCell(ci+1);c.value=v;c.border=BOR});row.getCell(2).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFF7D6'}}});
@@ -1955,7 +2040,7 @@ $('#hasil').addEventListener('click',async e=>{const x=e.target.closest('[data-x
 onFile('#fileIn',f=>openAny(f));
 async function openAny(f,hint){const n=f.name||'file';
   if(hint==='kml'||/\.km[lz]$/i.test(n)){try{const K=await parseKML(f);if(!K.items.length){toast('Tidak ada titik/poligon/garis di '+n);return}openImport(K)}catch(e){toast(n+' tidak bisa dibaca sebagai KMZ/KML ('+errName(e)+')')}return}
-  if(hint==='xls'||/\.(xlsx|xls|csv)$/i.test(n)){let X;try{X=await loadXLSX()}catch(e){toast('Pustaka Excel gagal dimuat — cek koneksi internet');return}try{const wb=X.read(new Uint8Array(await readAs(f,'buf')),{type:'array'});applyWells(rowsToWells(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})),n)}catch(e){toast('Gagal membaca '+n+' ('+errName(e)+')')}return}
+  if(hint==='xls'||/\.(xlsx|xls|csv)$/i.test(n)){let X;try{X=await loadXLSX()}catch(e){toast('Pustaka Excel gagal dimuat — cek koneksi internet');return}try{const wb=X.read(new Uint8Array(await readAs(f,'buf')),{type:'array'});if(tplImport(wb,X,n))return;applyWells(rowsToWells(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''})),n)}catch(e){toast('Gagal membaca '+n+' ('+errName(e)+')')}return}
   let txt;try{txt=String(await readAs(f,'text'))}catch(e){toast(n+' gagal dibaca dari perangkat ('+errName(e)+')');return}
   openText(txt,n)}
 function openText(txt,n){let o;try{o=JSON.parse(String(txt).trim().replace(/^\uFEFF/,''))}catch(e){toast(n+' bukan file JSON yang valid ('+errName(e)+')');return}

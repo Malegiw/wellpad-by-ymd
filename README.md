@@ -59,3 +59,7 @@ Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 
 - Setiap proyek (termasuk DEM-nya, disimpan di IndexedDB) tersimpan otomatis; data versi lama dipindahkan otomatis ke daftar.
 - Data contoh tidak disimpan; tombol **Hapus contoh, mulai baru** di bawah hasil.
 - Impor KMZ “Jadi proyek baru” membuat proyek terpisah; membuka file .json menambah proyek ke daftar.
+
+## v2.8 — template Excel proyek
+- **Unduh template Excel** (bagian Sumur → Impor Excel, atau panel Proyek): sheet Petunjuk, Proyek, Wellpad, Sumur, Tapak eksisting, Trafo, Batas BMN, Objek sekitar — dengan dropdown pilihan.
+- Impor file template (atau file “Unduh Excel” dari app yang sudah diedit) → jadi proyek baru lengkap. Daftar sumur satu sheet (format lama) tetap bisa.

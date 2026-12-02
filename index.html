@@ -858,7 +858,7 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
 </head>
 <body data-mode="new">
 <header class="strip">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.7</span></div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.7.1</span></div>
   <div class="htools"><button class="hbtn" id="undo" disabled aria-label="Urungkan" title="Urungkan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hbtn" id="projBtn" aria-haspopup="dialog" title="Daftar proyek: buka, buat baru, hapus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Proyek</button><button class="hbtn" id="kmzBtn">Impor KMZ</button></div>
   <input class="pname" id="pname" aria-label="Nama proyek" placeholder="Nama proyek" maxlength="80">
 </header>
@@ -1140,7 +1140,7 @@ if(!window.L||!window.proj4||!window.polygonClipping){document.getElementById('l
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NF={};const nf=(v,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v);
-const VER='2.7 · 2 Des 2026',GEOTIFF_URL='https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const VER='2.7.1 · 2 Des 2026',GEOTIFF_URL='https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const RIGS={'550':'550 HP','750':'750 HP','WO':'Workover'};
 const RIGF=['f','b','l','r','dd','dw'];
 const RIGDEF={'550':{f:40,b:35,l:41.5,r:29,dd:5,dw:48},'750':{f:45,b:40,l:45,r:32,dd:0,dw:0},'WO':{f:20,b:15,l:12.5,r:12.5,dd:0,dw:0}};
@@ -1310,8 +1310,10 @@ function compute(pad){
     else{finalMP=[[normR(exL)]];out.aFinal=out.aEx}
     for(const x of sw)if(x.w.status!=='new'&&!inPoly(loc(x.S),exL))out.warn.push(`${x.w.name} berstatus eksisting tetapi berada di luar tapak eksisting.`);
   }else{out.noEx=true;out.warn.push(ex.length?'Tapak eksisting butuh minimal 3 titik sudut.':'Titik sudut tapak eksisting belum diisi — luas perluasan belum bisa dihitung.')}
-  if(S.bmn&&S.bmn.length){out.hasBmn=true;out.aLer=0;out.aLi=0;const land=pad.mode==='new'?finalMP:(out.noEx?null:expMP);
-    if(land&&land.length){try{const U=polygonClipping.union(...S.bmn.map(b=>[closeR(sn(b.ring.map(q=>loc(Pj(q)))))]));
+  const bmnL=(S.bmn||[]).map(b=>b.ring.map(q=>loc(Pj(q)))).filter(r=>{const ref=finalMP||reqMP||[[ex.length?ex.map(loc):sw.map(x=>loc(x.S))]];let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const p of ref)for(const q of p[0]){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}return r.some(q=>q[0]>x0-150&&q[0]<x1+150&&q[1]>y0-150&&q[1]<y1+150)||inPoly([(x0+x1)/2,(y0+y1)/2],r)});
+  if(S.bmn&&S.bmn.length&&!bmnL.length)out.bmnNone=true;
+  if(bmnL.length){out.hasBmn=true;out.aLer=0;out.aLi=0;const land=pad.mode==='new'?finalMP:(out.noEx?null:expMP);
+    if(land&&land.length){try{const U=polygonClipping.union(...bmnL.map(r=>[closeR(sn(r))]));
       const li=polygonClipping.difference(land.map(p=>p.map(r=>closeR(sn(r)))),U).filter(p=>area(openR(p[0]))>0.05),liO=li.map(p=>p.map(openR));
       out.aLi=mpArea(liO);out.aLer=Math.max(0,mpArea(land)-out.aLi);out.li=liO.length?toLL(liO):null;
       if(out.aLi>0.5)out.warn.push(`${nf(out.aLi,0)} m² area ${pad.mode==='new'?'tapak':'perluasan'} berada di luar batas BMN (Li) — perlu pembebasan lahan.`)}catch(_){}}}
@@ -1542,6 +1544,7 @@ function renderSched(){const o=R,el=$('#sched'),pad=P();
   const m=[];if(o.counted)m.push(`<span>Area kebutuhan rig <b>${o.dims?`${nf(o.dims.L,1)} × ${nf(o.dims.W,1)} m`:'gabungan'}</b> (${nf(o.aReq,0)} m²)</span>`);
   if(o.dem){const d=o.dem;m.push(`<span>Tanah (${esc(DEM.src)}): rata-rata <b>${nf(d.zmean,2)} m</b> (${nf(d.zmin,2)}–${nf(d.zmax,2)}) → rencana <b>${nf(d.zd,2)} m</b> · timbunan <b>${nf(d.fill,0)} m³</b> · galian <b>${nf(d.cut,0)} m³</b></span>`)}
   if(o.hasBmn&&(pad.mode==='new'||!o.noEx))m.push(`<span>Lahan ${pad.mode==='new'?'tapak':'perluasan'}: dalam BMN (Ler) <b>${nf(o.aLer||0,0)} m²</b> · di luar BMN (Li) <b>${nf(o.aLi||0,0)} m²</b></span>`);
+  if(o.bmnNone)m.push('<span>Batas BMN belum diisi di sekitar wellpad ini — Ler/Li tidak dihitung</span>');
   if((o.xm||[]).length)m.push(`<span>Trafo pad: <b>${o.nXmEx}</b> eksisting · <b>${o.nXmNew}</b> baru${o.nXmAuto?` (${o.nXmAuto} usulan otomatis)`:''}</span>`);
   if((o.rad||[]).length&&radii().length)m.push(`<span>Radius rig ${radii().map(r=>nf(r,0)).join(' / ')} m — ${o.near?`<b>${o.near.length} objek</b> di dalam radius`:'tidak ada objek tercatat di dalam radius'}</span>`);
   m.push(`<span>Arah akses <b>${nf(o.az,1)}°</b> — ${esc(o.azSrc)}</span>`);m.push(`<span>Sumur dihitung: <b>${o.counted}</b>${by?' — '+by:''}</span>`);

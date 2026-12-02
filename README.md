@@ -63,3 +63,9 @@ Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 
 ## v2.8 — template Excel proyek
 - **Unduh template Excel** (bagian Sumur → Impor Excel, atau panel Proyek): sheet Petunjuk, Proyek, Wellpad, Sumur, Tapak eksisting, Trafo, Batas BMN, Objek sekitar — dengan dropdown pilihan.
 - Impor file template (atau file “Unduh Excel” dari app yang sudah diedit) → jadi proyek baru lengkap. Daftar sumur satu sheet (format lama) tetap bisa.
+
+## v2.9 — tampilan baru, bahasa ID/EN, tautan DEMNAS
+- Tampilan mengikuti token desain Arc (uiarc.dev) dan gerak beUI (beui.dev): permukaan netral, aksen hanya untuk pilihan aktif, segmented control dengan pill yang meluncur, tab dengan garis bawah yang mengikuti bagian aktif, buka-tutup bagian yang halus, modal dan toast mengambang.
+- Tombol **ID / EN** di header (seluruh antarmuka, angka mengikuti format bahasa).
+- **DEMNAS untuk area proyek**: nama tile dihitung otomatis dari koordinat proyek (grid NLP BIG 1:50.000), tautan ke portal DEMNAS, salin nama tile dan titik tengah.
+- Impor DEM bisa beberapa tile sekaligus (digabung otomatis).

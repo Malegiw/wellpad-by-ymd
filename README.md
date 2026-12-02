@@ -53,3 +53,9 @@ Satu file `index.html`, tanpa build step. Pustaka dimuat dari jsDelivr: Leaflet 
 - **Batas lahan BMN**: poligon dari tempel tabel X,Y atau KMZ. Area tapak baru/perluasan di dalam BMN = **Ler**, di luar BMN = **Li** (perlu pembebasan) — tampil di peta, ringkasan, MTO, Excel, KML, DXF.
 - **Radius rig** (default 50 / 100 m) dari sumur bor baru dan **objek sekitar** (rumah warga, makam, fasum): peringatan bila masuk radius.
 - **CTI & utilitas**: MTO dress-up tapak eksisting (CTI), jalan akses (panjang × lebar), flowline/WI line, kabel U/G, power line, tiang.
+
+## v2.7 — daftar proyek
+- Tombol **Proyek** di header: daftar semua proyek tersimpan di perangkat (buka, + proyek baru, duplikat, hapus dengan konfirmasi, lihat contoh, buka file).
+- Setiap proyek (termasuk DEM-nya, disimpan di IndexedDB) tersimpan otomatis; data versi lama dipindahkan otomatis ke daftar.
+- Data contoh tidak disimpan; tombol **Hapus contoh, mulai baru** di bawah hasil.
+- Impor KMZ “Jadi proyek baru” membuat proyek terpisah; membuka file .json menambah proyek ke daftar.

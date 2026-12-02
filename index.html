@@ -839,6 +839,17 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
 .orow{display:grid;grid-template-columns:minmax(0,1fr) 150px 44px;gap:8px;align-items:center;margin-bottom:6px}
 .orow small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
 .chk{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:14px}.chk input{width:auto;min-height:auto}
+.curp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:0 0 6px}.curp b{color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.curp button{margin-left:auto;min-height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--cobt);font-weight:600;font-size:13px}
+.hbtn svg{vertical-align:-3px;margin-right:5px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:6px 0}
+.pmain{text-align:left;background:none;border:0;padding:4px 0;color:var(--ink);font:inherit;min-height:44px;display:block;width:100%}
+.pmain b{display:block;font-weight:600;font-size:15px;overflow-wrap:anywhere}.pmain small{display:block;color:var(--mute);font-size:13px}
+.prow.on .pmain b{color:var(--cobt)}.prow.on{background:var(--zone);border-radius:10px;padding-left:8px;padding-right:8px}
+.btn.danger{background:var(--acc);border-color:var(--acc);color:#fff}
+.smpbar{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--zone);border:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px}
+.smpbar span{flex:1 1 220px}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) auto}.prow .pmain{grid-column:1/-1}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 @media(max-width:600px){.strip{gap:8px 10px}.brand{font-size:18px}.hbtn{padding:0 9px;font-size:13px}
  .kv{font-size:24px}.kpi.main .kv{font-size:34px}.wh{grid-template-columns:40px minmax(0,1fr) 112px 44px}
@@ -847,8 +858,8 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
 </head>
 <body data-mode="new">
 <header class="strip">
-  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.6</span></div>
-  <div class="htools"><button class="hbtn" id="undo" disabled aria-label="Urungkan" title="Urungkan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hbtn" id="kmzBtn">Impor KMZ</button><button class="hbtn" id="smp">Contoh</button><button class="hbtn" id="rst">Baru</button></div>
+  <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="5" width="22" height="16" rx="1.5" fill="none" stroke="#fff" stroke-width="2"/><circle cx="9" cy="13" r="2.6" fill="#fff"/><circle cx="17" cy="13" r="2.6" fill="none" stroke="#fff" stroke-width="1.6"/></svg><span>Wellpad <b>by YMD</b></span><span class="vtag" id="vtag">v2.7</span></div>
+  <div class="htools"><button class="hbtn" id="undo" disabled aria-label="Urungkan" title="Urungkan"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M9 14 4 9l5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button class="hbtn" id="projBtn" aria-haspopup="dialog" title="Daftar proyek: buka, buat baru, hapus"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.2h8.5A1.5 1.5 0 0 1 21 8.7v9.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Proyek</button><button class="hbtn" id="kmzBtn">Impor KMZ</button></div>
   <input class="pname" id="pname" aria-label="Nama proyek" placeholder="Nama proyek" maxlength="80">
 </header>
 <div id="libfail" hidden>Pustaka peta/koordinat gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.</div>
@@ -871,6 +882,7 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
     <div class="stick">
       <nav class="tabs" aria-label="Bagian"><a href="#koordinat">Koordinat</a><a href="#tapak" class="only-ex">Tapak eksisting</a><a href="#sumur">Sumur</a><a href="#fasilitas">Trafo &amp; jalan</a><a href="#lahan">Lahan BMN &amp; radius</a><a href="#parameter">Rig &amp; tapak</a><a href="#mto">MTO</a><a href="#hasil">Hasil &amp; file</a><a href="#overlay">Referensi &amp; DEM</a><button class="tgl" id="foldAll" type="button">Lipat semua</button></nav>
       <section class="padbox" id="wellpad" aria-label="Wellpad">
+        <div class="curp"><span>Proyek</span><b id="curPN"></b><span id="curPI"></span><button type="button" data-a="projOpen">Ganti proyek</button></div>
         <div class="pchips" id="pchips" aria-label="Daftar wellpad"></div>
         <div class="padrow"><input id="padName" aria-label="Nama wellpad aktif" maxlength="60"><div class="seg" id="modeSeg" role="group" aria-label="Jenis perhitungan"><button data-v="new">Wellpad baru</button><button data-v="existing">Perluasan eksisting</button></div><button class="ib" id="delPad" aria-label="Hapus wellpad aktif" title="Hapus wellpad">×</button></div>
       </section>
@@ -1057,7 +1069,7 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
         <button class="btn pri" data-x="zip">Unduh paket ZIP</button>
         <button class="btn" data-x="xlsx">Unduh Excel</button>
         <button class="btn" data-x="json">Simpan proyek</button>
-        <button class="btn" data-x="open">Buka proyek</button>
+        <button class="btn" data-x="open">Buka file proyek</button><button class="btn" data-a="projOpen">Proyek saya</button>
         <button class="btn" data-x="kmz">Impor KMZ/KML</button>
       </div>
       <div class="btnrow">
@@ -1106,9 +1118,15 @@ path.lf-objp{stroke:var(--rad);stroke-width:1.5;fill:var(--rad);fill-opacity:.2}
     <div><label class="lab" for="iD">Jarak kelompok wellpad (m)</label><input id="iD" inputmode="decimal" value="30"></div>
     <div><label class="lab" for="iRig">Rig producer (jika tidak terbaca)</label><select id="iRig"><option value="550">550 HP</option><option value="750">750 HP</option></select></div>
   </div>
-  <div><span class="lab">Data proyek sekarang</span><div class="seg fullseg" id="iMode" role="group" aria-label="Cara impor"><button data-v="replace">Ganti</button><button data-v="add">Tambahkan</button></div></div>
+  <div><span class="lab">Hasil impor</span><div class="seg fullseg" id="iMode" role="group" aria-label="Cara impor"><button data-v="replace">Jadi proyek baru</button><button data-v="add">Tambahkan ke proyek ini</button></div></div>
   <p class="hint" style="margin:0">Overlay rig bernama W_&lt;sumur&gt; dipakai untuk arah akses dan jenis rig. Target dicocokkan ke surface lewat nama atau nomor akhir (P05 ↔ P_PUNC30_05). Sumur eksisting yang berjarak lebih dari 30 m dari sumur baru di tapak yang sama: naikkan jarak kelompok (mis. 50 m).</p>
   <div class="btnrow" style="margin:0"><button class="btn pri" id="igo">Impor</button></div>
+</div></div>
+<div class="modal" id="projm" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+  <div class="mh"><b id="ptitle">Proyek saya</b><button class="btn" id="pclose">Tutup</button></div>
+  <p class="hint" style="margin:0">Setiap proyek tersimpan otomatis di browser perangkat ini. Ketuk nama proyek untuk membukanya. Untuk pindah ke iPad/PC lain, pakai “Simpan proyek” (file .json) lalu “Buka file” di perangkat tujuan.</p>
+  <div class="btnrow" style="margin:0"><button class="btn pri" id="pNew">+ Proyek baru</button><button class="btn" id="pOpen">Buka file (JSON / KMZ / Excel)</button><button class="btn" id="pSample">Lihat contoh</button></div>
+  <div id="plist"></div>
 </div></div>
 <div id="toast" role="status"></div>
 
@@ -1122,7 +1140,7 @@ if(!window.L||!window.proj4||!window.polygonClipping){document.getElementById('l
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const NF={};const nf=(v,d=2)=>(NF[d]||(NF[d]=new Intl.NumberFormat('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d}))).format(v);
-const VER='2.6 · 2 Des 2026',GEOTIFF_URL='https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
+const VER='2.7 · 2 Des 2026',GEOTIFF_URL='https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js',EXCELJS_URL='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js',KEY='wellpad-ymd-v1',LL='+proj=longlat +datum=WGS84 +no_defs',XLSX_URL='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';
 const RIGS={'550':'550 HP','750':'750 HP','WO':'Workover'};
 const RIGF=['f','b','l','r','dd','dw'];
 const RIGDEF={'550':{f:40,b:35,l:41.5,r:29,dd:5,dw:48},'750':{f:45,b:40,l:45,r:32,dd:0,dw:0},'WO':{f:20,b:15,l:12.5,r:12.5,dd:0,dw:0}};
@@ -1141,7 +1159,7 @@ const readAs=(f,kind)=>new Promise((res,rej)=>{const r=new FileReader();r.onload
 const errName=e=>(e&&(e.name||e.message))||'error';
 const onFile=(id,fn)=>$(id).addEventListener('change',async e=>{const inp=e.target,f=inp.files&&inp.files[0];if(!f)return;toast(`Membaca ${f.name} (${Math.max(1,Math.round(f.size/1024))} KB)…`);try{await fn(f)}finally{setTimeout(()=>{try{inp.value=''}catch(_){}},300)}});
 const blankPad=(o={})=>({id:uid(),name:o.name||'Wellpad 1',mode:o.mode==='existing'?'existing':'new',shape:'rect',existing:[],wells:[],az:'',flip:false,clear:0,ext:{f:0,b:0,l:0,r:0},z:{mode:'mean',off:0.5,val:''},xmer:[],road:{len:'',w:8},ut:{fl:'',cable:'',power:'',pole:''}});
-const blank=()=>{const p=blankPad();return {v:2,sample:false,name:'Proyek baru',crs:{sys:'WGS84',type:'UTM',zone:47,south:false},towgs:[-24,-15,5,0,0,0,0],slot:{w:8,l:8},mto:{...MTODEF},rigs:clone(RIGDEF),pads:[p],active:p.id,refs:[],showRefs:true,xm:{...XMDEF},rad:'50, 100',radShow:true,objs:[],bmn:[]}};
+const blank=()=>{const p=blankPad();return {v:2,id:uid(),sample:false,name:'Proyek baru',crs:{sys:'WGS84',type:'UTM',zone:47,south:false},towgs:[-24,-15,5,0,0,0,0],slot:{w:8,l:8},mto:{...MTODEF},rigs:clone(RIGDEF),pads:[p],active:p.id,refs:[],showRefs:true,xm:{...XMDEF},rad:'50, 100',radShow:true,objs:[],bmn:[]}};
 let DEM=null,DEMA=null,CC=null,openW=new Map(),S,hist=[],RA={},R=null,pick=null,base=null,ovLayer=null,ovURL=null,wDest='auto',impK=null,impMode='replace';
 const P=()=>S.pads.find(p=>p.id===S.active)||S.pads[0];
 const dlP=(async()=>{try{if(window.claude&&typeof window.claude.use==='function')return await window.claude.use('downloads')}catch(_){return null}return undefined})();
@@ -1198,7 +1216,13 @@ const DEMKEY=KEY+'-dem';
 const b64e=a=>{const u=new Uint8Array(a.buffer,a.byteOffset,a.byteLength);let t='';for(let i=0;i<u.length;i+=0x8000)t+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(t)};
 const b64d=t=>{const b=atob(t),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new Float32Array(u.buffer)};
 function setDem(d,save){CC=null;DEM=null;DEMA=null;if(d&&d.b64&&d.w>1&&d.h>1){try{const a=b64d(d.b64);if(a.length!==d.w*d.h)throw 0;DEM={id:d.id||uid(),src:String(d.src||'DEM').slice(0,80),datum:String(d.datum||'').slice(0,40),crs:String(d.crs||LL),x0:+d.x0,y0:+d.y0,dx:+d.dx,dy:+d.dy,w:d.w|0,h:d.h|0,b64:d.b64,show:d.show!==false,cint:d.cint||'auto'};DEMA=a}catch(_){DEM=null;DEMA=null}}if(save)persistDem()}
-function persistDem(){try{if(DEM)localStorage.setItem(DEMKEY,JSON.stringify(DEM));else localStorage.removeItem(DEMKEY)}catch(e){toast('DEM terlalu besar untuk disimpan di browser — simpan proyek sebagai file agar tidak hilang')}}
+let idbP=null,demFor=null;
+const idb=()=>idbP||(idbP=new Promise(res=>{try{const r=indexedDB.open('wellpad-ymd',1);r.onupgradeneeded=()=>r.result.createObjectStore('dem');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(_){res(null)}}));
+async function demPut(id,d){const db=await idb();if(db){try{await new Promise((res,rej)=>{const tx=db.transaction('dem','readwrite'),st=tx.objectStore('dem');if(d)st.put(d,id);else st.delete(id);tx.oncomplete=res;tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error)});return true}catch(_){}}
+  try{if(d)localStorage.setItem(DEMKEY+'-'+id,JSON.stringify(d));else localStorage.removeItem(DEMKEY+'-'+id);return true}catch(_){return false}}
+async function demGet(id){const db=await idb();if(db){try{const v=await new Promise((res,rej)=>{const q=db.transaction('dem').objectStore('dem').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)});if(v)return v}catch(_){}}
+  try{const t=localStorage.getItem(DEMKEY+'-'+id);return t?JSON.parse(t):null}catch(_){return null}}
+function persistDem(){if(S.sample)return;const id=S.id;demFor=id;demPut(id,DEM).then(ok=>{if(!ok)toast('DEM tidak bisa disimpan di browser — simpan proyek sebagai file agar tidak hilang')});const a=libGet(),m=a.find(x=>x.id===id);if(m){m.dem=!!DEM;libSet(a)}}
 function demAt(ll){if(!DEM)return NaN;const p=DEM.crs===LL?ll:fwd(LL,DEM.crs,ll),fx=(p[0]-DEM.x0)/DEM.dx-0.5,fy=(DEM.y0-p[1])/DEM.dy-0.5,i=Math.floor(fx),j=Math.floor(fy);
   if(i<0||j<0||i>=DEM.w-1||j>=DEM.h-1)return NaN;const tx=fx-i,ty=fy-j,w=DEM.w,a=DEMA[j*w+i],b=DEMA[j*w+i+1],c=DEMA[(j+1)*w+i],d=DEMA[(j+1)*w+i+1];
   if(!(Number.isFinite(a)&&Number.isFinite(b)&&Number.isFinite(c)&&Number.isFinite(d))){const v=[a,b,c,d].filter(Number.isFinite);return v.length?v.reduce((t,x)=>t+x,0)/v.length:NaN}
@@ -1323,7 +1347,7 @@ function normalize(o){const b=blank();if(!o||typeof o!=='object')return b;const 
   let pads;
   if(Array.isArray(o.pads)&&o.pads.length)pads=o.pads.map(normPad);
   else{const az=parseNum(o.pad?.az);pads=[normPad({name:o.name,mode:o.mode,existing:o.existing,wells:o.wells,clear:o.pad?.clear,ext:o.pad?.ext,az:Number.isFinite(az)?String(((az+90+(o.pad?.flip?180:0))%360+360)%360):'',flip:o.pad?.flip},0)]}
-  const s={...b,name:String(o.name??b.name).slice(0,80),sample:!!o.sample,
+  const s={...b,id:typeof o.id==='string'&&/^[a-z0-9]{4,24}$/.test(o.id)?o.id:b.id,name:String(o.name??b.name).slice(0,80),sample:!!o.sample,
     crs:{sys:o.crs?.sys==='ID74'?'ID74':'WGS84',type:o.crs?.type==='GEO'?'GEO':'UTM',zone:Math.min(60,Math.max(1,parseInt(o.crs?.zone)||47)),south:!!o.crs?.south},
     towgs:Array.isArray(o.towgs)&&o.towgs.length===7?o.towgs.map(v=>Number(v)||0):b.towgs,slot:{w:Number.isFinite(+o.slot?.w)&&o.slot?.w!==''?+o.slot.w:8,l:Number.isFinite(+o.slot?.l)&&o.slot?.l!==''?+o.slot.l:8},mto:Object.fromEntries(Object.keys(MTODEF).map(k=>[k,Number.isFinite(+o.mto?.[k])&&o.mto?.[k]!==''&&o.mto?.[k]!=null?+o.mto[k]:MTODEF[k]])),rigs,pads,
     refs:Array.isArray(o.refs)?o.refs.filter(r=>r&&['poly','line','point'].includes(r.kind)&&(r.kind==='point'?validLL(r.ll):Array.isArray(r.ll)&&r.ll.length>=2&&r.ll.every(validLL))).map(r=>({name:String(r.name||'').slice(0,80),folder:String(r.folder||'').slice(0,120),kind:r.kind,ll:r.ll})):[],showRefs:o.showRefs!==false,
@@ -1343,8 +1367,18 @@ function sample(){const s=blank();s.sample=true;s.name='Contoh proyek';
   A.xmer=[{id:uid(),name:'TR-eks-1',status:'exist',c:g(-58,-30),az:'',L:'',W:''}];
   s.bmn=[{id:uid(),name:'BMN contoh',ring:[g(-75,-70),g(75,-70),g(75,30),g(-75,30)]}];s.objs=[{id:uid(),name:'Makam warga',kind:'makam',p:g(40,92),ll:null}];
   S=keep;s.pads=[A,B];s.active=A.id;return s}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function restore(){try{const t=localStorage.getItem(KEY);if(t)return normalize(JSON.parse(t))}catch(e){}return null}
+const LIBKEY=KEY+'-lib',CURKEY=KEY+'-cur',PK=id=>KEY+'-p-'+id;
+function libGet(){try{const a=JSON.parse(localStorage.getItem(LIBKEY)||'[]');return Array.isArray(a)?a.filter(x=>x&&x.id):[]}catch(_){return []}}
+function libSet(a){try{localStorage.setItem(LIBKEY,JSON.stringify(a))}catch(_){}}
+const libMeta=s=>({id:s.id,name:s.name,n:s.pads.length,w:s.pads.reduce((t,p)=>t+p.wells.length,0),t:Date.now(),dem:!!DEM});
+function persist(){if(S.sample){try{localStorage.removeItem(CURKEY)}catch(_){}return}
+  try{localStorage.setItem(PK(S.id),JSON.stringify(S));localStorage.setItem(CURKEY,S.id)}catch(e){toast('Memori browser penuh — simpan proyek sebagai file lalu hapus proyek lama');return}
+  const a=libGet().filter(x=>x.id!==S.id);a.unshift(libMeta(S));libSet(a);if(DEM&&demFor!==S.id)persistDem()}
+function migrate(){try{if(localStorage.getItem(LIBKEY)!=null)return null;const t=localStorage.getItem(KEY);if(!t){libSet([]);return null}const s=normalize(JSON.parse(t));if(s.sample){libSet([]);return null}
+    const d=localStorage.getItem(DEMKEY);localStorage.setItem(PK(s.id),JSON.stringify(s));libSet([{...libMeta(s),dem:!!d}]);localStorage.setItem(CURKEY,s.id);
+    if(d)return demPut(s.id,JSON.parse(d)).then(ok=>{if(ok)try{localStorage.removeItem(DEMKEY)}catch(_){}})}catch(_){}return null}
+function loadProj(id){try{const t=localStorage.getItem(PK(id));if(t){const s=normalize(JSON.parse(t));s.id=id;s.sample=false;return s}}catch(_){}return null}
+function restore(){let cur=null;try{cur=localStorage.getItem(CURKEY)}catch(_){}const lib=libGet(),id=cur&&lib.some(x=>x.id===cur)?cur:(lib[0]&&lib[0].id);return id?loadProj(id):null}
 function commit(fn,o={}){hist.push(JSON.stringify(S));if(hist.length>60)hist.shift();fn();if(!o.keepSample)S.sample=false;persist();o.lists?renderAll():refresh()}
 function setActive(id){if(S.active===id)return;S.active=id;persist();endPick();renderAll();fit()}
 
@@ -1459,7 +1493,7 @@ $('#basemap').onchange=e=>{setBase(e.target.value);try{localStorage.setItem(KEY+
 /* ---------- render ---------- */
 const opt=(o,v)=>Object.entries(o).map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
 function segSet(id,v){$$('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(v))))}
-function renderPads(){const a=P();
+function renderPads(){const a=P();$('#curPN').textContent=S.name;$('#curPI').textContent=S.sample?'· contoh, tidak disimpan':`· ${S.pads.length} wellpad`;
   $('#pchips').innerHTML=S.pads.map(p=>`<button class="pchip${p.id===a.id?' on':''}" aria-pressed="${p.id===a.id}" data-pad="${p.id}">${esc(p.name)}<small>${p.wells.length}</small></button>`).join('')+'<button class="pchip add" data-a="addPad">+ Wellpad</button>';
   if(document.activeElement!==$('#padName'))$('#padName').value=a.name;segSet('modeSeg',a.mode);$('#delPad').disabled=S.pads.length<2;document.body.dataset.mode=a.mode;
   const on=$('#pchips .pchip.on');if(on){const c=$('#pchips');c.scrollLeft=Math.max(0,on.offsetLeft-c.offsetLeft-24)}}
@@ -1499,7 +1533,7 @@ const modeLab=m=>m==='new'?'Wellpad baru':'Perluasan eksisting';
 function renderSched(){const o=R,el=$('#sched'),pad=P();
   const leg=`<div class="legend"><span><i class="sw ex"></i>Eksisting</span><span><i class="sw fi"></i>Tapak rencana</span><span><i class="sw xp"></i>Perluasan</span><span><i class="sw rg"></i>Area kerja rig</span>${S.pads.some(p=>(RA[p.id]?.xm||[]).length)?'<span><i class="sw xm"></i>Trafo pad</span>':''}${S.bmn.length?'<span><i class="sw bm"></i>Batas BMN</span>':''}${S.pads.some(p=>RA[p.id]?.li)?'<span><i class="sw li"></i>Li (luar BMN)</span>':''}${S.radShow&&radii().length&&S.pads.some(p=>(RA[p.id]?.rad||[]).length)?'<span><i class="sw rd"></i>Radius rig</span>':''}${S.objs.length?'<span><i class="dot o"></i>Objek sekitar</span>':''}${S.refs.length&&S.showRefs?'<span><i class="sw rf"></i>Referensi KMZ</span>':''}<span><i class="dot p"></i>Producer</span><span><i class="dot c"></i>CTI</span><span><i class="dot t"></i>Target</span></div>`;
   const head=`<div class="schh"><b>${esc(pad.name)}</b><span>${modeLab(pad.mode)} · ${pad.wells.length} sumur</span></div>`;
-  const note=S.sample?'<p class="note">Data contoh — ganti dengan data proyek, atau impor KMZ/Excel.</p>':'';
+  const note=S.sample?'<div class="smpbar"><span>Ini <b>data contoh</b> — tidak disimpan. Hapus untuk mulai proyek sendiri, atau buka proyek tersimpan.</span><button class="btn pri" data-a="smpClear">Hapus contoh, mulai baru</button><button class="btn" data-a="projOpen">Proyek saya</button></div>':'';
   let proj='';if(S.pads.length>1){let tn=0,te=0;for(const p of S.pads){const r=RA[p.id];if(!r||r.empty)continue;if(p.mode==='new')tn+=r.aFinal;else te+=r.aExp}proj=`<p class="proj">Proyek: <b>${S.pads.length} wellpad</b> · total wellpad baru <b>${nf(tn,0)} m²</b> · total perluasan <b>${nf(te,0)} m²</b></p>`}
   if(o.empty){el.innerHTML=head+`<p class="empty">Isi koordinat ${pad.mode==='new'?'surface sumur':'tapak eksisting dan sumur'} untuk menghitung luas.</p>`+proj+note+leg;return}
   const k=(lab,v,cls,sub)=>`<div class="kpi ${cls||''}"><span class="kl">${lab}</span><span class="kv">${v>0.5?nf(v,0):'–'}<small> m²</small></span><span class="kh">${v>0.5?nf(v/1e4,4)+' ha':(sub||'&nbsp;')}</span></div>`;
@@ -1559,6 +1593,32 @@ function renderLand(){const geo=isGeo();
   $('#objs').innerHTML=S.objs.length?S.objs.map(ob=>{const c=ob.p?toC(ob.p):null;return `<div class="orow" data-id="${ob.id}"><div><input data-f="name" value="${esc(ob.name)}" aria-label="Nama objek" maxlength="80"><small>${c?`${fmtC(c[0],geo)}, ${fmtC(c[1],geo)}`:'poligon dari KMZ'}</small></div><select data-f="kind" aria-label="Jenis objek">${opt(OKIND,ob.kind)}</select><button class="ib" data-a="delObj" aria-label="Hapus ${esc(ob.name)}">×</button></div>`}).join(''):'<p class="empty">Belum ada objek. Tambahkan rumah warga, makam, atau fasum di sekitar rencana sumur.</p>'}
 function renderAll(){computeAll();renderDem();renderDemInfo();renderPads();renderControls();renderCorners();renderWells();renderXm();renderLand();renderRigs();renderConv();renderRefs();refresh();renderGrid()}
 
+/* ---------- projects ---------- */
+let confirmId=null;
+const isBlankProj=()=>S.sample||(S.pads.length===1&&!P().wells.length&&!P().existing.length&&!S.refs.length&&!S.bmn.length&&!S.objs.length);
+function enterProj(s,dem){S=s;hist=[];setDem(dem||null,false);demFor=dem?s.id:null;endPick();openW=new Map();renderAll();fit(true)}
+function freshProj(name){const c={...S.crs},rg=clone(S.rigs),s=blank();s.crs=c;s.rigs=rg;s.name=uniqName(name||'Proyek baru',libGet().map(x=>x.name));return s}
+function newProj(){enterProj(freshProj());persist();closeProj();toast('Proyek baru dibuat — isi nama proyek di atas');setTimeout(()=>{$('#pname').focus();$('#pname').select()},50)}
+function openProj(id){if(id===S.id&&!S.sample){closeProj();return}const s=loadProj(id);if(!s){toast('Proyek tidak ditemukan di perangkat ini');renderProj();return}
+  enterProj(s,null);try{localStorage.setItem(CURKEY,id)}catch(_){}closeProj();toast('Proyek dibuka: '+s.name);
+  demGet(id).then(d=>{if(d&&S.id===id){setDem(d,false);demFor=id;renderAll()}})}
+function showSample(){enterProj(sample(),null);persist();closeProj();toast('Menampilkan data contoh — tidak disimpan')}
+async function dupProj(id){const s=loadProj(id);if(!s)return;const n=normalize(JSON.parse(JSON.stringify(s)));n.id=uid();n.name=uniqName(s.name+' (salinan)',libGet().map(x=>x.name));
+  try{localStorage.setItem(PK(n.id),JSON.stringify(n))}catch(_){toast('Memori browser penuh');return}const d=await demGet(id);if(d)await demPut(n.id,d);
+  const a=libGet(),i=a.findIndex(x=>x.id===id),m={...libMeta(n),dem:!!d};a.splice(i<0?0:i+1,0,m);libSet(a);renderProj();toast('Disalin: '+n.name)}
+function delProj(id){const a=libGet(),m=a.find(x=>x.id===id);try{localStorage.removeItem(PK(id))}catch(_){}demPut(id,null);libSet(a.filter(x=>x.id!==id));confirmId=null;
+  if(id===S.id&&!S.sample){const rest=libGet();if(rest.length){const s=loadProj(rest[0].id);if(s){enterProj(s,null);try{localStorage.setItem(CURKEY,s.id)}catch(_){}demGet(s.id).then(d=>{if(d&&S.id===s.id){setDem(d,false);demFor=s.id;renderAll()}})}}else{enterProj(freshProj());persist()}}
+  renderProj();toast(`Proyek ${m?m.name:''} dihapus`)}
+function renderProj(){const a=libGet(),fm=t=>t?new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  $('#plist').innerHTML=(S.sample?'<p class="note" style="margin:0 0 6px">Sekarang menampilkan data contoh — tidak disimpan, tidak ada di daftar.</p>':'')+(a.length?a.map(x=>{const on=x.id===S.id&&!S.sample;
+    return `<div class="prow${on?' on':''}" data-id="${esc(x.id)}">${confirmId===x.id?`<div class="pmain"><b>Hapus “${esc(x.name)}”?</b><small>Tidak bisa diurungkan. Simpan sebagai file dulu bila masih perlu.</small></div><button class="btn" data-p="no">Batal</button><button class="btn danger" data-p="yes">Hapus</button>`:`<button class="pmain" data-p="open"><b>${esc(x.name)}</b><small>${x.n} wellpad · ${x.w} sumur${x.dem?' · DEM':''} · diubah ${fm(x.t)}${on?' · sedang dibuka':''}</small></button><button class="btn" data-p="dup">Duplikat</button><button class="btn" data-p="del" aria-label="Hapus ${esc(x.name)}">Hapus</button>`}</div>`}).join(''):'<p class="empty">Belum ada proyek tersimpan di perangkat ini.</p>')}
+function openProjM(){confirmId=null;renderProj();$('#projm').hidden=false}
+function closeProj(){$('#projm').hidden=true;confirmId=null}
+$('#projBtn').onclick=openProjM;$('#pclose').onclick=closeProj;$('#projm').addEventListener('click',e=>{if(e.target.id==='projm')closeProj()});
+$('#pNew').onclick=newProj;$('#pSample').onclick=showSample;$('#pOpen').onclick=()=>{closeProj();$('#fileIn').click()};
+$('#plist').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const id=b.closest('.prow').dataset.id,k=b.dataset.p;
+  if(k==='open')openProj(id);else if(k==='dup')dupProj(id);else if(k==='del'){confirmId=id;renderProj()}else if(k==='no'){confirmId=null;renderProj()}else if(k==='yes')delProj(id)});
+
 /* ---------- events ---------- */
 const segOn=(id,fn)=>$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)fn(b.dataset.v)});
 segOn('modeSeg',v=>v!==P().mode&&commit(()=>P().mode=v,{lists:true,keepSample:true}));
@@ -1606,7 +1666,7 @@ $('#pasteBBtn').onclick=()=>{let r=pastePts($('#pasteB').value).map(q=>q.ll);if(
   const nm=($('#bmnName').value.trim()||'BMN '+(S.bmn.length+1)).slice(0,80);commit(()=>S.bmn.push({id:uid(),name:uniqName(nm,S.bmn.map(b=>b.name)),ring:r}),{lists:true,keepSample:true});$('#pasteB').value='';$('#bmnName').value='';toast(`Batas BMN ${nm}: ${r.length} titik, ${nf(polyArea(r),0)} m²`)};
 $('#demBtn').onclick=()=>$('#demIn').click();onFile('#demIn',f=>importDem(f));
 $('#demToggle').onclick=()=>{if(!DEM)return;DEM.show=!DEM.show;persistDem();renderDem();renderDemInfo()};
-$('#demClear').onclick=()=>{setDem(null,true);renderAll();toast('DEM dihapus')};
+$('#demClear').onclick=()=>{setDem(null,true);demFor=null;renderAll();toast('DEM dihapus')};
 $('#cInt').onchange=e=>{if(!DEM)return;DEM.cint=e.target.value;CC=null;persistDem();renderDem();renderDemInfo()};
 $('#demDatum').onchange=e=>{if(!DEM)return;DEM.datum=e.target.value.trim().slice(0,40);persistDem();renderAll()};
 for(const i of $$('[data-e]'))i.onchange=e=>commit(()=>P().ext[i.dataset.e]=num(e.target.value));
@@ -1614,11 +1674,11 @@ $('#tw').addEventListener('change',e=>{const i=e.target.dataset.tw;if(i!=null)co
 $('#rigtab').addEventListener('change',e=>{const tr=e.target.closest('tr[data-k]');if(tr&&e.target.dataset.f)commit(()=>S.rigs[tr.dataset.k][e.target.dataset.f]=Math.max(0,num(e.target.value)))});
 $('#cvX').oninput=$('#cvY').oninput=renderConv;
 $('#undo').onclick=()=>{if(!hist.length)return;S=normalize(JSON.parse(hist.pop()));persist();endPick();renderAll()};
-$('#smp').onclick=()=>{setDem(null,true);commit(()=>S=sample(),{lists:true,keepSample:true});fit(true)};
-$('#rst').onclick=()=>{const c={...S.crs},rg=clone(S.rigs);setDem(null,true);commit(()=>{S=blank();S.crs=c;S.rigs=rg},{lists:true});toast('Proyek dikosongkan — Urungkan untuk membatalkan')};
 $('#refToggle').onclick=()=>commit(()=>S.showRefs=!S.showRefs,{lists:true,keepSample:true});
 $('#refClear').onclick=()=>commit(()=>S.refs=[],{lists:true,keepSample:true});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)return;const pad=P();
+  if(a==='projOpen'){openProjM();return}
+  if(a==='smpClear'){newProj();return}
   if(a==='addPad'){const np=blankPad({name:uniqName('Wellpad '+(S.pads.length+1),S.pads.map(p=>p.name))});commit(()=>{S.pads.push(np);S.active=np.id},{lists:true});$('#padName').focus();$('#padName').select()}
   else if(a==='addCorner'){const geo=isGeo(),im=geo?'text':'decimal',[ax,ay]=axes();$('#corners .empty')?.remove();$('#corners').insertAdjacentHTML('beforeend',`<div class="crow" data-i="new"><span class="ci">+</span><input data-f="x" inputmode="${im}" placeholder="${ax}"><input data-f="y" inputmode="${im}" placeholder="${ay}"><button class="ib" data-a="delc" aria-label="Batal">×</button></div>`);$('#corners .crow:last-child input').focus()}
   else if(a==='pickCorner')startPick({k:'corner'});
@@ -1730,7 +1790,7 @@ function openImport(K){impK=K;const gs={};for(const it of K.items){const k=it.fo
   K.groups=Object.values(gs);const c={point:0,poly:0,line:0};K.items.forEach(i=>c[i.kind]++);
   $('#iinfo').textContent=`${K.file} — ${c.point} titik, ${c.poly} poligon, ${c.line} garis, ${K.ovs.length} overlay gambar. Pilih peran tiap folder:`;
   $('#ilist').innerHTML=K.groups.map((g,i)=>`<div class="irow"><div><b>${esc(g.folder)}</b><small>${g.n} ${KLAB[g.kind]}${g.hid?' · tersembunyi di KMZ':''} — ${esc(g.names.join(', '))}${g.n>4?', …':''}</small></div><select data-g="${i}" aria-label="Peran ${esc(g.folder)} (${KLAB[g.kind]})">${opt(ROLES[g.kind],defRole(g))}</select></div>`).join('');
-  impMode=S.sample||(S.pads.length===1&&!P().wells.length&&!P().existing.length)?'replace':'add';segSet('iMode',impMode);$('#imp').hidden=false}
+  impMode=isBlankProj()?'replace':'add';segSet('iMode',impMode);$('#imp').hidden=false}
 function buildImport(K,roles,D,rig){const by=r=>K.items.filter(it=>roles[it.folder+'|'+it.kind]===r);
   const surf=by('surface').filter(i=>i.kind==='point'),tgt=by('target').filter(i=>i.kind==='point'),cti=by('cti').filter(i=>i.kind==='point');
   const tn=s=>{const m=String(s).match(/(\d+)\D*$/);return m?String(+m[1]):null};const used=new Set(),ws=[];
@@ -1757,9 +1817,10 @@ $('#iclose').onclick=()=>{$('#imp').hidden=true;impK=null};
 $('#igo').onclick=()=>{const K=impK;if(!K)return;const roles={};$$('#ilist select').forEach(s=>{const g=K.groups[+s.dataset.g];roles[g.key]=s.value});
   const D=Math.max(1,num($('#iD').value)||30),rig=$('#iRig').value;
   const first=K.items.find(i=>roles[i.folder+'|'+i.kind]!=='skip');
+  if(impMode==='replace'&&!isBlankProj())enterProj(freshProj(K.file.replace(/\.(kmz|kml)$/i,'').slice(0,80)),null);
   commit(()=>{if(impMode==='replace'){S.pads=[];if(first){const p=first.kind==='point'?first.ll:first.ll[0];S.crs.zone=zoneOf(p[0]);S.crs.south=p[1]<0}}
     const {pads,refs,objs,bmn}=buildImport(K,roles,D,rig);
-    if(impMode==='replace'){S.pads=pads.length?pads:[blankPad()];S.refs=refs;S.objs=objs;S.bmn=bmn;S.name=K.file.replace(/\.(kmz|kml)$/i,'').slice(0,80);S.showRefs=true}
+    if(impMode==='replace'){S.pads=pads.length?pads:[blankPad()];S.refs=refs;S.objs=objs;S.bmn=bmn;S.name=uniqName(K.file.replace(/\.(kmz|kml)$/i,'').slice(0,80),libGet().filter(x=>x.id!==S.id).map(x=>x.name));S.showRefs=true}
     else{S.pads.push(...pads);S.refs.push(...refs);S.objs.push(...objs);S.bmn.push(...bmn)}
     S.active=(pads[0]||S.pads[0]).id},{lists:true});
   $('#imp').hidden=true;impK=null;toast(`Impor selesai: ${S.pads.length} wellpad, ${S.refs.length} referensi`);fit(true)};
@@ -1875,7 +1936,7 @@ async function saveFile(name,data){const DL=await dlP;
 async function copyText(t,label){try{await navigator.clipboard.writeText(t);toast((label||'Teks')+' disalin')}catch(e){showText(label||'Teks',t)}}
 let mName='';function showText(title,t){mName=title;$('#mtitle').textContent=title;$('#mtext').value=t;$('#modal').hidden=false;$('#mtext').focus();$('#mtext').select()}
 $('#mclose').onclick=()=>$('#modal').hidden=true;$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').hidden=true});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').hidden=true;$('#imp').hidden=true;if(pick)endPick()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('#modal').hidden=true;$('#imp').hidden=true;closeProj();if(pick)endPick()}});
 $('#mcopy').onclick=()=>copyText($('#mtext').value,mName);
 $('#msave').onclick=()=>saveFile(`${slug()}-${mName.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'teks'}.txt`,$('#mtext').value);
 $('#hasil').addEventListener('click',async e=>{const x=e.target.closest('[data-x]')?.dataset.x;if(!x)return;
@@ -1896,7 +1957,7 @@ async function openAny(f,hint){const n=f.name||'file';
   openText(txt,n)}
 function openText(txt,n){let o;try{o=JSON.parse(String(txt).trim().replace(/^\uFEFF/,''))}catch(e){toast(n+' bukan file JSON yang valid ('+errName(e)+')');return}
   if(!o||!(Array.isArray(o.pads)||Array.isArray(o.wells))){toast(n+' bukan file proyek Wellpad by YMD');return}
-  setDem(o.dem||null,true);commit(()=>S=normalize(o),{lists:true,keepSample:true});fit(true);toast(`Proyek dibuka: ${S.name} (${S.pads.length} wellpad)${DEM?' + DEM':''}`)}
+  const s=normalize(o);s.id=uid();s.sample=false;s.name=uniqName(s.name,libGet().map(x=>x.name));enterProj(s,o.dem||null);persist();if(DEM)persistDem();toast(`Proyek dibuka: ${S.name} (${S.pads.length} wellpad)${DEM?' + DEM':''} — tersimpan di daftar proyek`)}
 $('#txtOpen').onclick=()=>{const t=$('#txtIn').value;if(!t.trim()){toast('Tempel isi file proyek dulu');return}openText(t,'Teks');$('#txtIn').value=''};
 
 /* ---------- overlay ---------- */
@@ -1910,7 +1971,7 @@ $('#ovRemove').onclick=()=>{if(ovLayer){map.removeLayer(ovLayer);ovLayer=null}if
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2800)}
 
 /* ---------- start ---------- */
-S=restore()||sample();try{const t=localStorage.getItem(DEMKEY);if(t)setDem(JSON.parse(t),false)}catch(_){}
+const mig=migrate();S=restore()||sample();
 let bk='sat';try{bk=localStorage.getItem(KEY+'-base')||'sat'}catch(_){}$('#basemap').value=bk;setBase(bk);
 (()=>{let folds=[];try{folds=JSON.parse(localStorage.getItem(KEY+'-fold')||'[]')}catch(_){}
   const save=()=>{try{localStorage.setItem(KEY+'-fold',JSON.stringify($$('.blk.fold').map(x=>x.id)))}catch(_){}},upd=()=>{$('#foldAll').textContent=$$('.blk:not(.fold)').length?'Lipat semua':'Buka semua'};
@@ -1922,6 +1983,7 @@ let bk='sat';try{bk=localStorage.getItem(KEY+'-base')||'sat'}catch(_){}$('#basem
   $('#foldAll').onclick=()=>{const f=$$('.blk:not(.fold)').length>0;$$('.blk').forEach(x=>set(x,f));save();upd()};
   $$('.tabs a').forEach(a=>a.addEventListener('click',()=>{const sec=$(a.getAttribute('href'));if(sec&&sec.classList.contains('fold')){set(sec,false);save();upd()}}));upd()})();
 renderAll();fit();
+Promise.resolve(mig).then(()=>S.sample?null:demGet(S.id)).then(d=>{if(d&&!DEM&&!S.sample){setDem(d,false);demFor=S.id;renderAll()}});
 $('#ver').textContent='Versi '+VER;if(/github\.io$/.test(location.hostname)){$('#upd').hidden=false;$('#upd').onclick=()=>location.replace(location.pathname+'?v='+Date.now())}
 dlP.then(DL=>{if(DL===null){$$('[data-x=zip],[data-x=json]').forEach(b=>b.hidden=true);$('#msave').hidden=true;$('#dlHint').textContent='Unduhan file tidak tersedia di tampilan ini — gunakan Teks KML/DXF lalu Salin.'}});
 })();
